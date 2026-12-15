@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060a" />
+  <title>GEMINI GLASS CAMERA — Premium Edition</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #04060a;
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-obsidian); color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(18, 25, 38, 0.58) 50%, rgba(8, 12, 20, 0.72) 100%);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: all 0.25s var(--ease-liquid);
+    }
+    .liquid-glass-pill {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(12, 18, 30, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.16s var(--ease-liquid), background 0.2s var(--ease-liquid), border-color 0.2s var(--ease-liquid);
+    }
+    .liquid-glass-pill:active { transform: scale(0.94); }
+    .liquid-btn-active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.85) 0%, rgba(37, 99, 235, 0.92) 100%) !important;
+      border-color: rgba(147, 197, 253, 0.75) !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 20px rgba(59, 130, 246, 0.45) !important;
+    }
+    .watermark-capsule {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(160, 170, 185, 0.14) 55%, rgba(255, 255, 255, 0.18) 100%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1.25px solid rgba(255, 255, 255, 0.52);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.15), 0 8px 28px rgba(0, 0, 0, 0.42);
+      border-radius: 9999px;
+    }
+    .shutter-outer {
+      width: 76px; height: 76px; border-radius: 9999px; padding: 4px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.45), rgba(255,255,255,0.12));
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.28), inset 0 1px 2px rgba(255,255,255,0.6);
+      transition: transform 0.18s var(--ease-liquid);
+    }
+    .shutter-outer:active { transform: scale(0.92); }
+    .shutter-inner { width: 100%; height: 100%; border-radius: 9999px; background: #ffffff; transition: all 0.22s var(--ease-liquid); }
+    .shutter-inner.video-ready { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 0 18px rgba(239, 68, 68, 0.55); }
+    .shutter-inner.video-recording { width: 30px; height: 30px; margin: auto; border-radius: 8px; background: #ef4444; }
+    @keyframes focusPulse {
+      0% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+      30% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0; }
+    }
+    .focus-reticle { animation: focusPulse 1.4s var(--ease-liquid) forwards; }
+    @keyframes lensBreath {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(59, 130, 246, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 0 70px rgba(96, 165, 250, 0.65); }
+    }
+    .splash-lens { animation: lensBreath 2s ease-in-out infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"].glass-slider {
+      -webkit-appearance: none; appearance: none; background: rgba(255, 255, 255, 0.16);
+      height: 4px; border-radius: 9999px; outline: none;
+    }
+    input[type="range"].glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 9999px;
+      background: #ffffff; border: 2px solid #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.65); cursor: pointer;
+    }
+    .ba-handle { box-shadow: 0 0 20px rgba(0, 0, 0, 0.6), 0 0 12px rgba(59, 130, 246, 0.7); }
+    .top-capsule-glass {
+      background: linear-gradient(180deg, rgba(38, 40, 48, 0.88) 0%, rgba(12, 14, 18, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 10px 28px rgba(0, 0, 0, 0.85);
+    }
+    .sheet-liquid-glass {
+      background: linear-gradient(180deg, rgba(46, 48, 56, 0.74) 0%, rgba(16, 18, 22, 0.88) 100%);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .yellow-slider {
+      -webkit-appearance: none; appearance: none; height: 4px; border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.28); outline: none;
+    }
+    .yellow-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 9999px;
+      background: #ffffff; border: 2px solid #facc15; box-shadow: 0 2px 10px rgba(0,0,0,0.6); cursor: pointer;
+    }
+    .shutter-inner-video { background: #ef4444 !important; }
+    .shutter-outer-clean {
+      width: 72px; height: 72px; border-radius: 9999px; padding: 4px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08);
+      transition: transform 0.14s ease;
+    }
+    .shutter-outer-clean:active { transform: scale(0.93); }
+  </style>
+</head>
+<body class="bg-[#04060a] text-white overflow-hidden select-none">
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#04060a] transition-opacity duration-500">
+    <div class="relative flex items-center justify-center w-28 h-28 rounded-full liquid-glass splash-lens mb-6">
+      <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-600 via-sky-400 to-white/90 flex items-center justify-center shadow-inner">
+        <div class="w-7 h-7 rounded-full bg-[#04060a] border-2 border-white/60"></div>
+      </div>
+    </div>
+    <h1 class="text-xl sm:text-2xl font-extrabold tracking-[0.22em] text-white">GEMINI GLASS</h1>
+    <p class="text-xs tracking-[0.38em] text-blue-400 font-semibold mt-1">CAMERA · PREMIUM EDITION</p>
+    <p id="splashStatus" class="text-xs text-slate-400 mt-6">Menyiapkan mesin optik & deteksi perangkat...</p>
+  </div>
+
+  <!-- MAIN CAMERA SHELL -->
+  <div id="appShell" class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-black">
+
+    <!-- VIEWFINDER LAYER -->
+    <div id="viewfinderStage" class="absolute inset-0 flex items-center justify-center bg-black overflow-hidden">
+      <div id="aspectFrame" class="relative w-full h-full flex items-center justify-center overflow-hidden transition-all duration-300">
+        <video id="cameraVideo" playsinline autoplay muted class="w-full h-full object-cover" style="will-change: transform; transform: translateZ(0); backface-visibility: hidden;"></video>
+
+
+        <!-- 3x3 Grid Overlay -->
+        <div id="gridOverlay" class="pointer-events-none absolute inset-0 hidden">
+          <div class="w-full h-full grid grid-cols-3 grid-rows-3">
+            <div class="border-r border-b border-white/25"></div>
+            <div class="border-r border-b border-white/25"></div>
+            <div class="border-b border-white/25"></div>
+            <div class="border-r border-b border-white/25"></div>
+            <div class="border-r border-b border-white/25"></div>
+            <div class="border-b border-white/25"></div>
+            <div class="border-r border-white/25"></div>
+            <div class="border-r border-white/25"></div>
+            <div></div>
+          </div>
+        </div>
+
+        <!-- Tap-to-Focus Reticle -->
+        <div id="focusReticle" class="pointer-events-none absolute hidden w-16 h-16 rounded-2xl border-2 border-blue-400 shadow-[0_0_16px_rgba(96,165,250,0.65)]">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+          </div>
+        </div>
+
+        <!-- Screen Flash Overlay -->
+        <div id="screenFlashOverlay" class="pointer-events-none absolute top-8 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white opacity-0 transition-opacity duration-150 z-30" style="box-shadow: 0 0 10px rgba(255,255,255,0.45);"></div>
+
+        <!-- Timer Countdown Overlay -->
+        <div id="timerOverlay" class="pointer-events-none absolute inset-0 hidden items-center justify-center z-30 bg-black/25 backdrop-blur-[2px]">
+          <span id="timerCountText" class="text-7xl font-extrabold text-white drop-shadow-[0_4px_24px_rgba(59,130,246,0.8)]">3</span>
+        </div>
+
+        <!-- Watermark Container (hidden on live viewfinder; watermark embeds on exported photo/video/Live Photo) -->
+        <div id="liveWatermarkContainer" class="pointer-events-none hidden absolute inset-x-0 bottom-36 sm:bottom-40 px-3 justify-center z-20">
+          <div id="liveWatermarkPill" class="watermark-capsule px-4 py-2 flex items-center justify-between gap-3 max-w-[480px] w-full">
+            <div class="flex flex-col leading-tight min-w-0">
+              <span id="wmPreviewDevice" class="text-[11px] font-extrabold tracking-wide text-white uppercase truncate">DEVICE</span>
+              <span id="wmPreviewApp" class="text-[9px] font-bold tracking-widest text-blue-300 uppercase truncate">GEMINI GLASS CAMERA</span>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="w-px h-6 bg-white/35"></div>
+              <div class="flex flex-col items-end leading-tight">
+                <span id="wmPreviewMeta" class="text-[10px] font-bold text-white font-mono-tech">--</span>
+                <span id="wmPreviewTime" class="text-[9px] font-medium text-white/85 font-mono-tech">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Permission / Fallback Card -->
+      <div id="cameraErrorCard" class="hidden absolute inset-0 z-10 flex items-center justify-center p-5 bg-black/65 backdrop-blur-md">
+        <div class="liquid-glass rounded-3xl p-6 max-w-md w-full text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400">
+            <i data-lucide="camera-off" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-lg font-bold text-white mb-2">Akses Kamera Diperlukan</h2>
+          <p id="cameraErrorMsg" class="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed">
+            Izinkan akses kamera pada browser Anda (gunakan HTTPS di Android Chrome) untuk memulai pratinjau langsung.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+            <button id="retryCameraBtn" class="liquid-glass-pill liquid-btn-active px-5 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-2">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Aktifkan Kamera
+            </button>
+            <label class="liquid-glass-pill px-5 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="image-plus" class="w-4 h-4"></i> Impor Foto ke Galeri
+              <input id="importPhotoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP BAR (Matched Sleek Black + Center Liquid Glass Capsule) -->
+    <header class="relative z-20 w-full px-4 pt-3 pb-2 flex items-center justify-between gap-2 bg-black/95 pointer-events-none">
+      <!-- Top-Left Readout (0,0 EV or HD 30) -->
+      <div class="flex items-center gap-2 pointer-events-auto min-w-[56px]">
+        <button id="topLeftReadout" title="EV / Resolusi Video" class="text-sm font-bold font-mono-tech text-white tracking-tight hover:text-amber-300 transition-colors">0,0</button>
+        <button id="videoQualityBtn" title="Resolusi & FPS Video" class="hidden text-xs font-bold font-mono-tech text-amber-300">1080p · 30</button>
+      </div>
+
+      <!-- Center Liquid Glass Pill Capsule -->
+      <div class="top-capsule-glass pointer-events-auto px-3 py-1.5 rounded-full flex items-center gap-3 sm:gap-4">
+        <button id="autoAiBtn" title="Otomatis Jernihkan Foto dengan Gemini AI" class="text-amber-400 hover:scale-110 transition-transform flex items-center justify-center">
+          <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+          <span id="autoAiLabel" class="sr-only">AI: AUTO</span>
+        </button>
+
+        <button id="flashBtn" title="Flash / Torch" class="text-slate-400 hover:scale-110 transition-transform flex items-center justify-center">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span id="flashLabel" class="sr-only">OFF</span>
+        </button>
+
+        <button id="livePhotoBtn" title="Live Photo (Foto Bergerak)" class="text-amber-400 hover:scale-110 transition-transform flex items-center justify-center">
+          <span class="relative flex items-center justify-center w-4 h-4">
+            <span id="liveIconRing" class="absolute inset-0 rounded-full border-2 border-dashed border-current"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          </span>
+          <span id="livePhotoLabel" class="sr-only">LIVE</span>
+        </button>
+
+        <button id="openStudioTopBtn" title="GEMINI AI STUDIO (Editor AI)" class="text-amber-400 hover:scale-110 transition-transform flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4"></i><span class="sr-only">AI STUDIO</span>
+        </button>
+
+        <button id="gridBtn" title="Grid 3x3" class="text-slate-400 hover:scale-110 transition-transform flex items-center justify-center">
+          <i data-lucide="grid-3x3" class="w-4 h-4"></i>
+        </button>
+
+        <button id="openWatermarkBtn" title="Pengaturan Watermark" class="text-amber-400 hover:scale-110 transition-transform flex items-center justify-center">
+          <i data-lucide="stamp" class="w-4 h-4"></i>
+        </button>
+
+        <button id="stabilizerBtn" title="Video Stabilizer" class="hidden text-amber-400 hover:scale-110 transition-transform items-center justify-center">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span id="stabilizerLabel" class="sr-only">STB: OFF</span>
+        </button>
+      </div>
+
+      <!-- Top-Right Filter / Settings -->
+      <div class="flex items-center gap-2 pointer-events-auto min-w-[56px] justify-end">
+        <div id="recIndicator" class="hidden liquid-glass-pill px-2.5 py-1 rounded-full items-center gap-1.5 border-red-500/50 bg-red-950/60">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span id="recTimerText" class="text-[11px] font-bold font-mono-tech text-white">00:00</span>
+        </div>
+        <div id="liveStatusBadge" class="hidden px-2 py-0.5 rounded-full items-center gap-1 bg-amber-400/20 border border-amber-400/40">
+          <span id="liveStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="liveStatusText" class="text-[9px] font-bold text-amber-300">LIVE</span>
+        </div>
+        <button id="toggleFilterBtn" class="w-8 h-8 rounded-full flex items-center justify-center text-white hover:text-amber-300 transition-colors" title="Filter Kamera">
+          <i data-lucide="palette" class="w-5 h-5"></i>
+        </button>
+        <button id="timerBtn" title="Timer" class="hidden"><span id="timerLabel">OFF</span></button>
+        <button id="ratioBtn" title="Rasio Aspek" class="hidden">4:3</button>
+        <button id="openSettingsBtn" title="Pengaturan & Backend AI" class="hidden"></button>
+      </div>
+    </header>
+
+    <!-- MIDDLE OVERLAY: FILTER, PRO, CINEMATIC & ZOOM -->
+    <div class="relative z-20 flex-1 flex flex-col justify-end pointer-events-none px-3 pb-2">
+      <div id="filterStrip" class="hidden pointer-events-auto mx-auto mb-2.5 sheet-liquid-glass rounded-2xl p-2 flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full"></div>
+
+      <div id="proDrawer" class="hidden pointer-events-auto mx-auto mb-3 sheet-liquid-glass rounded-3xl p-3.5 w-full max-w-lg">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold tracking-wider uppercase text-amber-300">Kontrol Profesional</span>
+          <button id="resetProBtn" class="text-[11px] text-slate-300 hover:text-white underline">Reset</button>
+        </div>
+        <div id="proControlsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-44 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- PRO CIRCULAR ZOOM CONTROL + CLEAN ZOOM PILL -->
+      <div id="proZoomBarWrap" class="pointer-events-auto w-full max-w-md mx-auto mb-1.5 flex flex-col items-center gap-1.5">
+        <div id="circularZoomDrawer" class="hidden flex items-center gap-3 sheet-liquid-glass px-4 py-2 rounded-3xl">
+          <div id="circularZoomDial" title="Putar jari mengelilingi dial untuk zoom" class="relative w-[84px] h-[84px] rounded-full liquid-glass flex items-center justify-center shrink-0 cursor-grab active:cursor-grabbing transition-transform duration-150" style="touch-action: none;">
+            <svg id="zoomDialRing" viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none transition-transform duration-75">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="3 5" />
+              <circle cx="50" cy="7" r="3.5" fill="#facc15" />
+            </svg>
+            <div class="flex flex-col items-center justify-center pointer-events-none leading-tight">
+              <span id="zoomDialValue" class="text-sm font-extrabold font-mono-tech text-amber-400">1.0x</span>
+              <span id="zoomDialMode" class="text-[8px] font-bold tracking-wider uppercase text-slate-300">OPTIK</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-start gap-1.5">
+            <div id="zoomQualityNote" class="px-2.5 py-0.5 rounded-full bg-black/50 border border-white/15 text-[10px] font-semibold text-sky-300">OPTIK · 1.0x</div>
+            <button id="resetZoomBtn" title="Reset Zoom ke 1.0x" class="px-3 py-1 rounded-full bg-white/15 text-[10px] font-bold text-white hover:bg-white/25">Reset 1.0x</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div id="zoomBar" class="flex items-center gap-1 bg-black/55 border border-white/15 px-2 py-1 rounded-full"></div>
+          <button id="toggleDialBtn" title="Buka Rotary Zoom Dial" class="px-2.5 py-1 rounded-full bg-black/55 border border-white/15 text-[10px] font-bold text-amber-400 hover:bg-white/15 flex items-center gap-1">
+            <i data-lucide="disc" class="w-3 h-3"></i> Dial
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIQUID GLASS 3x4 QUICK CONTROL SHEET (Matched Reference 90873.jpg) -->
+    <div id="quickMenuSheet" class="hidden fixed inset-x-4 bottom-24 z-30 mx-auto max-w-sm sheet-liquid-glass rounded-3xl p-4">
+      <div class="grid grid-cols-3 gap-y-3.5 gap-x-2 text-center">
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="flash">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="zap" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">FLASH</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="live">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-amber-400"><i data-lucide="circle-dot" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">LIVE</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="ratio">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="ratio" class="w-5 h-5"></i></span>
+          <span id="qmRatioLabel" class="text-[10px] font-bold tracking-wider uppercase text-slate-200">RASIO 4:3</span>
+        </button>
+
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="ai">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-amber-400"><i data-lucide="wand-sparkles" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">AI AUTO</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="pro">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="plus-slash-minus" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">EKSPOSUR</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="grid">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="grid-3x3" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">PANDUAN</span>
+        </button>
+
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="timer">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="timer" class="w-5 h-5"></i></span>
+          <span id="qmTimerLabel" class="text-[10px] font-bold tracking-wider uppercase text-slate-200">TIMER</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="filter">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="palette" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">FILTER</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="dial">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="disc" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">ZOOM DIAL</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="studio">
+          <span class="qm-circle w-12 h-12 rounded-full bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">AI STUDIO</span>
+        </button>
+
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="settings">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="settings" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">ALAT</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="watermark">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-amber-400"><i data-lucide="stamp" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">WATERMARK</span>
+        </button>
+        <button class="qm-btn flex flex-col items-center gap-1" data-qm="about">
+          <span class="qm-circle w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white"><i data-lucide="info" class="w-5 h-5"></i></span>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-200">TENTANG</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BOTTOM CONTROLS (Matched Reference 90868.jpg) -->
+    <footer class="relative z-20 w-full pb-4 pt-1 px-4 sm:px-8 flex flex-col items-center gap-2.5 bg-black/95">
+      <div class="w-full max-w-md flex items-center justify-center relative">
+        <button id="pauseVideoBtn" class="hidden absolute left-4 liquid-glass-pill w-11 h-11 rounded-full items-center justify-center text-white" title="Jeda Perekaman">
+          <i data-lucide="pause" class="w-5 h-5"></i>
+        </button>
+
+        <button id="shutterBtn" class="shutter-outer-clean flex items-center justify-center" aria-label="Ambil Foto / Rekam Video">
+          <div id="shutterInner" class="shutter-inner"></div>
+        </button>
+
+        <button id="quickGridMenuBtn" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#181a20] border border-white/20 flex items-center justify-center text-amber-400 hover:bg-white/15" title="Menu Kontrol Cepat">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="w-full max-w-md flex items-center justify-between gap-2 px-1">
+        <button id="openGalleryBtn" class="w-11 h-11 rounded-full border border-white/25 bg-[#14161b] overflow-hidden flex items-center justify-center relative shrink-0" title="Galeri">
+          <img id="galleryThumbImg" alt="Galeri" class="hidden w-full h-full object-cover" />
+          <i id="galleryPlaceholderIcon" data-lucide="images" class="w-5 h-5 text-white/85"></i>
+          <span id="galleryCountBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#04060a] text-[10px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+
+        <div id="modeCarousel" class="top-capsule-glass flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[70%] px-1.5 py-1 rounded-full"></div>
+
+        <button id="switchCameraBtn" class="w-11 h-11 rounded-full border border-white/25 bg-[#14161b] flex items-center justify-center text-white shrink-0 hover:bg-white/15" title="Ganti Kamera Depan/Belakang">
+          <i data-lucide="refresh-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- WATERMARK SETTINGS MODAL -->
+  <div id="watermarkModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-md p-0 sm:p-4">
+    <div class="liquid-glass w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="stamp" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base font-bold">Pengaturan Liquid Glass Watermark</h3>
+        </div>
+        <button data-close-modal="watermarkModal" class="liquid-glass-pill w-8 h-8 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-800 via-slate-900 to-blue-950 p-4 mb-4 border border-white/15">
+        <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Preview Langsung Watermark</p>
+        <div id="wmSettingsPreviewBox" class="watermark-capsule px-4 py-2 flex items-center justify-between gap-3 w-full">
+          <div class="flex flex-col leading-tight min-w-0">
+            <span id="wmModalDevice" class="text-xs font-extrabold tracking-wide text-white uppercase truncate">DEVICE</span>
+            <span id="wmModalApp" class="text-[10px] font-bold tracking-widest text-blue-300 uppercase truncate">GEMINI GLASS CAMERA</span>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-px h-6 bg-white/35"></div>
+            <div class="flex flex-col items-end leading-tight">
+              <span id="wmModalMeta" class="text-[11px] font-bold text-white font-mono-tech">1/50s · ISO 100 · AF 0.8m</span>
+              <span id="wmModalTime" class="text-[10px] font-medium text-white/85 font-mono-tech">13 Dec 2026 · 09:30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-slate-200">Aktifkan Watermark (Foto, Video & Live Photo)</span>
+          <input id="wmEnabledInput" type="checkbox" checked class="w-5 h-5 accent-blue-500 rounded" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Nama Perangkat / HP pada Watermark</label>
+          <div class="flex gap-2">
+            <input id="wmDeviceNameInput" type="text" value="" placeholder="Contoh: TECNO LJ6" maxlength="32" class="flex-1 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-blue-400" />
+            <button id="wmDeviceAutoBtn" type="button" class="liquid-glass-pill px-3 py-2 rounded-xl text-[11px] font-semibold text-blue-300 shrink-0">Auto</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Nama Aplikasi pada Watermark</label>
+          <input id="wmAppNameInput" type="text" value="GEMINI GLASS CAMERA" maxlength="32" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-blue-400" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">Posisi</label>
+            <select id="wmPositionInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+              <option value="bottom-center">Bawah Tengah</option>
+              <option value="bottom-left">Bawah Kiri</option>
+              <option value="bottom-right">Bawah Kanan</option>
+              <option value="top-center">Atas Tengah</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">Ukuran</label>
+            <select id="wmSizeInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+              <option value="sm">Kecil</option>
+              <option value="md" selected>Sedang</option>
+              <option value="lg">Besar</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="font-semibold text-slate-300">Transparansi Kaca</span>
+            <span id="wmOpacityVal" class="font-mono-tech text-blue-300">88%</span>
+          </div>
+          <input id="wmOpacityInput" type="range" min="35" max="100" value="88" class="w-full glass-slider" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">Format Tanggal</label>
+            <select id="wmDateFormatInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+              <option value="dmy-short">13 Dec 2026</option>
+              <option value="iso">2026-12-13</option>
+              <option value="slash">13/12/2026</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">Data Tidak Tersedia</label>
+            <select id="wmMissingModeInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+              <option value="hide">Sembunyikan Segmen</option>
+              <option value="dash">Tampilkan "--"</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-semibold text-slate-200">Tampilkan Info Kamera (Shutter/ISO/AF)</span>
+          <input id="wmShowMetaInput" type="checkbox" checked class="w-5 h-5 accent-blue-500 rounded" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-slate-200">Tampilkan Tanggal & Jam</span>
+          <input id="wmShowTimeInput" type="checkbox" checked class="w-5 h-5 accent-blue-500 rounded" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL (Matched Reference 90874.jpg) -->
+  <div id="aboutModal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-4">
+    <div class="sheet-liquid-glass w-full max-w-sm rounded-3xl p-5 text-center relative">
+      <button data-close-modal="aboutModal" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+      <p class="text-[11px] font-bold tracking-[0.25em] text-slate-300 uppercase mb-4">TENTANG</p>
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-b from-slate-200 to-slate-400 p-2 flex items-center justify-center shadow-lg">
+        <div class="w-10 h-10 rounded-full bg-[#111827] border-2 border-white flex items-center justify-center">
+          <div class="w-4 h-4 rounded-full bg-amber-400"></div>
+        </div>
+      </div>
+      <h3 class="text-lg font-extrabold text-white">GEMINI GLASS CAMERA</h3>
+      <p class="text-xs font-bold text-amber-400 mb-3">Versi 5.2 · Liquid Glass Edition</p>
+      <p class="text-[11px] text-slate-300 mb-1">Kamera Optik + Gemini AI Enhancer + Cinematic Bokeh</p>
+      <p id="aboutDeviceSummary" class="text-[11px] font-mono-tech text-slate-400 mb-4">WebGL2 + MediaDevices API</p>
+      <button id="aboutHardwareBtn" class="w-full py-2.5 rounded-full border border-amber-400/70 bg-amber-400/10 text-xs font-bold text-amber-300 hover:bg-amber-400/20">Inspeksi Hardware Lengkap</button>
+    </div>
+  </div>
+
+  <!-- GENERAL & BACKEND SETTINGS MODAL -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-md p-0 sm:p-4">
+    <div class="liquid-glass w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base font-bold">Pengaturan Kamera & Gemini AI</h3>
+        </div>
+        <button data-close-modal="settingsModal" class="liquid-glass-pill w-8 h-8 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+          <div class="flex justify-between"><span class="text-slate-400">Perangkat Terdeteksi</span><span id="infoDetectedDevice" class="font-bold text-white">--</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Resolusi Aktif</span><span id="infoActiveRes" class="font-mono-tech text-blue-300">--</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Status Backend Gemini</span><span id="infoBackendStatus" class="font-semibold text-amber-300">Memeriksa...</span></div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Format Simpan Foto</label>
+          <select id="photoFormatInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+            <option value="image/jpeg">JPG (Kualitas Maksimal 98%)</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10 cursor-pointer">
+          <div>
+            <div class="font-semibold text-white">Simpan Otomatis ke Galeri HP</div>
+            <div class="text-[11px] text-slate-400">Langsung unduh foto &amp; video ke penyimpanan perangkat setelah dijepret</div>
+          </div>
+          <input id="autoSaveDeviceToggle" type="checkbox" checked class="w-4 h-4 accent-blue-500" />
+        </label>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Endpoint Backend Gemini AI (HTTPS / Relative)</label>
+          <input id="backendUrlInput" type="text" value="/api/enhance" placeholder="/api/enhance atau https://domain-anda.com/api/enhance" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white font-mono-tech focus:outline-none focus:border-blue-400" />
+          <p class="text-[11px] text-slate-400 mt-1">API Key Gemini disimpan aman di file <code>.env</code> pada server backend (tidak pernah di frontend).</p>
+        </div>
+
+        <button id="testBackendBtn" class="liquid-glass-pill w-full py-2.5 rounded-xl font-semibold text-blue-300 flex items-center justify-center gap-2">
+          <i data-lucide="server" class="w-4 h-4"></i> Uji Koneksi Backend Gemini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY & GEMINI AI ENHANCER MODAL -->
+  <div id="galleryModal" class="hidden fixed inset-0 z-40 flex flex-col bg-[#04060a]/95 backdrop-blur-2xl">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="images" class="w-5 h-5 text-blue-400"></i>
+        <h3 class="text-base font-bold">Galeri & Gemini AI Studio</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="liquid-glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Impor
+          <input id="galleryImportInput" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button data-close-modal="galleryModal" class="liquid-glass-pill w-9 h-9 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+
+    <div id="galleryTabsBar" class="px-4 py-2.5 flex items-center gap-2 border-b border-white/10 overflow-x-auto no-scrollbar">
+      <button class="gal-tab liquid-glass-pill liquid-btn-active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap" data-filter="all">Semua</button>
+      <button class="gal-tab liquid-glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 whitespace-nowrap" data-filter="photo">Foto</button>
+      <button class="gal-tab liquid-glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 whitespace-nowrap" data-filter="live">Live Photos</button>
+      <button class="gal-tab liquid-glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 whitespace-nowrap" data-filter="video">Video</button>
+    </div>
+
+    <div id="galleryGridView" class="flex-1 overflow-y-auto p-4">
+      <div id="galleryEmptyState" class="hidden h-full flex flex-col items-center justify-center text-center text-slate-400">
+        <i data-lucide="camera" class="w-12 h-12 mb-3 opacity-40"></i>
+        <p class="text-sm font-semibold text-white">Belum ada foto atau video</p>
+        <p class="text-xs mt-1">Ambil foto/video/Live Photo atau impor foto untuk mencoba Gemini AI Enhancer.</p>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </div>
+
+    <div id="galleryDetailView" class="hidden flex-1 flex flex-col overflow-hidden">
+      <div class="px-4 py-2 flex items-center justify-between bg-white/5 border-b border-white/10">
+        <button id="backToGridBtn" class="liquid-glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali</button>
+        <span id="detailMetaLabel" class="text-[11px] font-mono-tech text-slate-300 truncate max-w-[55%]"></span>
+        <button id="deleteItemBtn" class="liquid-glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-red-300 flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus</button>
+      </div>
+
+      <div class="flex-1 relative flex items-center justify-center bg-black p-3 overflow-hidden">
+        <video id="detailVideoPlayer" controls playsinline class="hidden max-w-full max-h-full rounded-2xl"></video>
+
+        <div id="detailImageStage" class="hidden relative max-w-full max-h-full flex items-center justify-center overflow-hidden rounded-2xl">
+          <img id="detailBeforeImg" alt="Sebelum" class="max-w-full max-h-[58vh] object-contain block transition-opacity duration-200" />
+          <canvas id="detailLiveCanvas" class="hidden max-w-full max-h-[58vh] object-contain block z-10"></canvas>
+          <video id="detailLiveVideo" playsinline loop muted class="hidden absolute inset-0 w-full h-full object-contain bg-black transition-opacity duration-300 opacity-0 z-10"></video>
+          <span id="detailLiveBadge" class="hidden absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/40 text-[10px] font-bold text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> LIVE</span>
+          <div id="detailAfterOverlay" class="hidden absolute inset-0 overflow-hidden" style="clip-path: inset(0 0 0 50%);">
+            <img id="detailAfterImg" alt="Sesudah Gemini AI" class="w-full h-full object-contain block" />
+          </div>
+          <div id="baDivider" class="hidden absolute inset-y-0 w-0.5 bg-white ba-handle cursor-ew-resize" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center shadow-lg">
+              <i data-lucide="move-horizontal" class="w-4 h-4 text-white"></i>
+            </div>
+          </div>
+          <span id="badgeBefore" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 text-[10px] font-bold">SEBELUM</span>
+          <span id="badgeAfter" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full bg-blue-600/85 text-[10px] font-bold">GEMINI AI</span>
+        </div>
+
+        <input id="baRangeSlider" type="range" min="0" max="100" value="50" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 w-64 glass-slider z-20" />
+      </div>
+
+      <div class="p-3 sm:p-4 border-t border-white/10 bg-[#070b12] space-y-3">
+        <div id="aiOptionsBar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-[11px]">
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="clarity" checked /> Jernihkan</label>
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="upscale" checked /> Resolusi</label>
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="denoise" checked /> Anti-Noise</label>
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="faceDetail" checked /> Wajah</label>
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="lighting" checked /> Cahaya</label>
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="color" checked /> Warna</label>
+          <label class="liquid-glass-pill px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0 cursor-pointer"><input type="checkbox" class="ai-opt accent-blue-500" data-opt="sharpness" checked /> Tajam</label>
+        </div>
+
+        <div id="liveDetailControls" class="hidden flex flex-wrap items-center justify-center gap-2 pb-1">
+          <button id="playLiveBtn" class="liquid-glass-pill liquid-btn-active px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> <span id="playLiveLabel">Jeda Live</span>
+          </button>
+          <button id="setLiveKeyFrameBtn" class="liquid-glass-pill px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> Jadikan Foto Utama
+          </button>
+          <button id="downloadLiveVideoBtn" class="liquid-glass-pill px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="film" class="w-3.5 h-3.5"></i> Simpan Live (.GIF)
+          </button>
+          <button id="exportLiveMp4Btn" class="liquid-glass-pill px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="video" class="w-3.5 h-3.5"></i> Simpan Video Live
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="enhanceAiBtn" class="hidden liquid-glass-pill liquid-btn-active px-5 py-2.5 rounded-full text-xs font-extrabold tracking-wide flex items-center gap-2">
+            <i data-lucide="wand-sparkles" class="w-4 h-4"></i> ENHANCE WITH GEMINI AI
+          </button>
+          <button id="openInStudioBtn" class="hidden liquid-glass-pill px-4 py-2.5 rounded-full text-xs font-bold text-amber-300 border-amber-400/40 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Edit di AI Studio
+          </button>
+          <button id="downloadItemBtn" class="liquid-glass-pill px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i> Simpan
+          </button>
+          <button id="shareItemBtn" class="liquid-glass-pill px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-4 h-4"></i> Bagikan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMINI AI STUDIO – ADVANCED AI PHOTO EDITOR -->
+  <div id="aiStudioModal" class="hidden fixed inset-0 z-50 flex flex-col bg-[#04060a]/95 backdrop-blur-2xl">
+    <!-- Top Header -->
+    <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/60">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-extrabold tracking-wide text-white truncate">GEMINI AI STUDIO</h3>
+          <p class="text-[10px] text-amber-300 font-semibold truncate">Advanced AI Photo Editor</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <label class="liquid-glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-400"></i> <span class="hidden sm:inline">Unggah</span>
+          <input id="studioUploadInput" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button id="studioPickGalleryBtn" class="liquid-glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="images" class="w-3.5 h-3.5 text-sky-300"></i> <span class="hidden sm:inline">Galeri</span>
+        </button>
+        <button data-close-modal="aiStudioModal" class="liquid-glass-pill w-9 h-9 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+
+    <!-- Three Main AI Tool Tabs -->
+    <div class="px-4 py-2.5 flex items-center gap-2 border-b border-white/10 overflow-x-auto no-scrollbar bg-black/40">
+      <button class="studio-tab liquid-glass-pill bg-amber-400/20 border-amber-400/50 text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-studio-tab="remover">
+        <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Object Remover
+      </button>
+      <button class="studio-tab liquid-glass-pill text-slate-300 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-studio-tab="background">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Background Changer
+      </button>
+      <button class="studio-tab liquid-glass-pill text-slate-300 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-studio-tab="relight">
+        <i data-lucide="sun" class="w-3.5 h-3.5"></i> AI Relighting
+      </button>
+    </div>
+
+    <!-- Main Workspace: Preview + Settings -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <!-- Preview Stage -->
+      <div class="flex-1 relative flex items-center justify-center bg-black p-3 overflow-hidden min-h-[260px]">
+        <div id="studioEmptyState" class="text-center max-w-xs space-y-3">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-amber-400">
+            <i data-lucide="image-plus" class="w-8 h-8"></i>
+          </div>
+          <p class="text-sm font-bold text-white">Pilih atau Unggah Foto</p>
+          <p class="text-xs text-slate-400">Unggah foto dari perangkat atau pilih foto dari Galeri untuk diedit dengan Gemini AI.</p>
+          <div class="flex items-center justify-center gap-2">
+            <label class="px-4 py-2 rounded-full bg-amber-400 text-[#04060a] text-xs font-extrabold cursor-pointer">
+              Unggah Foto
+              <input id="studioUploadEmptyInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="studioPickGalleryEmptyBtn" class="liquid-glass-pill px-4 py-2 rounded-full text-xs font-bold text-white">Dari Galeri</button>
+          </div>
+        </div>
+
+        <!-- Gallery Picker Overlay inside Studio -->
+        <div id="studioGalleryPicker" class="hidden absolute inset-3 z-30 sheet-liquid-glass rounded-3xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Pilih Foto dari Galeri</span>
+            <button id="closeStudioPickerBtn" class="liquid-glass-pill w-8 h-8 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div id="studioPickerGrid" class="flex-1 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Interactive Image + Mask + Before/After Container -->
+        <div id="studioCanvasWrap" class="hidden relative max-w-full max-h-full flex items-center justify-center select-none overflow-hidden rounded-2xl border border-white/10">
+          <img id="studioBeforeImg" alt="Asli" class="max-w-full max-h-[52vh] lg:max-h-[68vh] object-contain block pointer-events-none" />
+          <div id="studioAfterOverlay" class="hidden absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 0 0 50%);">
+            <img id="studioAfterImg" alt="Hasil AI" class="w-full h-full object-contain block" />
+          </div>
+          <canvas id="studioMaskCanvas" class="hidden absolute inset-0 w-full h-full cursor-crosshair z-10" style="touch-action: none;"></canvas>
+          <div id="studioBaDivider" class="hidden absolute inset-y-0 w-0.5 bg-white ba-handle pointer-events-none z-20" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-amber-400 border-2 border-white flex items-center justify-center shadow-lg">
+              <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-[#04060a]"></i>
+            </div>
+          </div>
+          <span id="studioBadgeBefore" class="hidden absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/70 text-[9px] font-bold z-20">BEFORE</span>
+          <span id="studioBadgeAfter" class="hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-amber-400 text-[#04060a] text-[9px] font-extrabold z-20">AFTER AI</span>
+        </div>
+
+        <input id="studioBaSlider" type="range" min="0" max="100" value="50" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 w-56 yellow-slider z-30" />
+
+        <!-- Processing & Error Banners -->
+        <div id="studioProcessingBanner" class="hidden absolute inset-0 z-30 bg-black/65 backdrop-blur-sm flex flex-col items-center justify-center gap-3 p-4">
+          <div class="w-12 h-12 rounded-full border-4 border-amber-400/30 border-t-amber-400 animate-spin"></div>
+          <p id="studioProcessingText" class="text-xs font-bold text-amber-300 text-center">Memproses dengan Gemini AI...</p>
+        </div>
+      </div>
+
+      <!-- Right / Bottom AI Settings Panel -->
+      <div class="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-white/10 bg-[#070a10] p-4 flex flex-col justify-between gap-3 overflow-y-auto max-h-[44vh] lg:max-h-none">
+        <div class="space-y-3">
+          <div id="studioErrorBanner" class="hidden p-2.5 rounded-xl bg-red-950/70 border border-red-500/50 text-[11px] text-red-200 leading-relaxed"></div>
+
+          <!-- 1. OBJECT REMOVER CONTROLS -->
+          <div id="studioPanelRemover" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Brush Seleksi Objek</span>
+              <span id="studioBrushSizeVal" class="text-xs font-mono-tech text-amber-400 font-bold">28px</span>
+            </div>
+            <input id="studioBrushSize" type="range" min="10" max="80" value="28" class="w-full yellow-slider" />
+            <div class="flex items-center gap-2">
+              <button id="studioMaskUndoBtn" class="flex-1 liquid-glass-pill py-1.5 rounded-xl text-[11px] font-semibold">Undo Brush</button>
+              <button id="studioMaskRedoBtn" class="flex-1 liquid-glass-pill py-1.5 rounded-xl text-[11px] font-semibold">Redo Brush</button>
+              <button id="studioMaskResetBtn" class="flex-1 liquid-glass-pill py-1.5 rounded-xl text-[11px] font-semibold text-red-300">Reset</button>
+            </div>
+            <p class="text-[11px] text-slate-400">Usapkan jari pada satu atau beberapa objek yang ingin dihapus, lalu tekan <b>Apply AI</b>.</p>
+          </div>
+
+          <!-- 2. BACKGROUND CHANGER CONTROLS -->
+          <div id="studioPanelBackground" class="hidden space-y-3">
+            <span class="block text-xs font-bold text-white">Pilih Latar Belakang Baru</span>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-amber-300 border-amber-400/50" data-bg="Studio Profesional">Studio Profesional</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Pantai">Pantai</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Pegunungan">Pegunungan</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Kota Malam">Kota Malam</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Alam Hijau">Alam Hijau</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Sunset">Sunset</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Ruangan Mewah">Ruangan Mewah</button>
+              <button class="bg-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-bg="Background Polos">Background Polos</button>
+            </div>
+            <div id="studioPlainColorWrap" class="hidden flex items-center justify-between bg-white/5 p-2 rounded-xl border border-white/10">
+              <span class="text-[11px] text-slate-300">Warna Background Polos</span>
+              <input id="studioPlainColor" type="color" value="#1e293b" class="w-8 h-6 rounded bg-transparent border-0 cursor-pointer" />
+            </div>
+            <label class="liquid-glass-pill w-full py-2 rounded-xl text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-sky-300"></i> <span id="studioCustomBgLabel">Unggah Background Sendiri</span>
+              <input id="studioCustomBgInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Blur Background</span><span id="studioBgBlurVal" class="font-mono-tech text-amber-400">25%</span></div>
+              <input id="studioBgBlur" type="range" min="0" max="100" value="25" class="w-full yellow-slider" />
+            </div>
+          </div>
+
+          <!-- 3. AI RELIGHTING CONTROLS -->
+          <div id="studioPanelRelight" class="hidden space-y-3">
+            <span class="block text-xs font-bold text-white">Preset Pencahayaan AI</span>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button class="rl-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-amber-300 border-amber-400/50" data-rl="Soft Studio">Soft Studio</button>
+              <button class="rl-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-rl="Natural Light">Natural Light</button>
+              <button class="rl-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-rl="Golden Hour">Golden Hour</button>
+              <button class="rl-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-rl="Cinematic Light">Cinematic Light</button>
+              <button class="rl-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-rl="Dramatic Light">Dramatic Light</button>
+              <button class="rl-preset liquid-glass-pill py-1.5 px-2 rounded-xl font-semibold text-slate-200" data-rl="Portrait Light">Portrait Light</button>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Arah Datangnya Cahaya</label>
+              <select id="studioLightDir" class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-white/20 text-xs text-white">
+                <option value="Atas-Kanan">Atas-Kanan</option>
+                <option value="Atas-Kiri">Atas-Kiri</option>
+                <option value="Atas">Atas</option>
+                <option value="Kiri">Kiri</option>
+                <option value="Kanan">Kanan</option>
+                <option value="Depan">Depan</option>
+                <option value="Belakang (Rim Light)">Belakang (Rim Light)</option>
+              </select>
+            </div>
+            <div class="space-y-2 text-[11px]">
+              <div><div class="flex justify-between"><span>Intensitas Cahaya</span><span id="valRlInt" class="font-mono-tech text-amber-400">65%</span></div><input id="rlIntensity" type="range" min="0" max="100" value="65" class="w-full yellow-slider" /></div>
+              <div><div class="flex justify-between"><span>Angkat Bayangan</span><span id="valRlShad" class="font-mono-tech text-amber-400">50%</span></div><input id="rlShadow" type="range" min="0" max="100" value="50" class="w-full yellow-slider" /></div>
+              <div><div class="flex justify-between"><span>Kontrol Highlight</span><span id="valRlHigh" class="font-mono-tech text-amber-400">50%</span></div><input id="rlHighlight" type="range" min="0" max="100" value="50" class="w-full yellow-slider" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Apply, Undo, Redo, Download HD, Save to Gallery -->
+        <div class="space-y-2 pt-2 border-t border-white/10">
+          <button id="studioApplyBtn" class="w-full py-2.5 rounded-full bg-amber-400 text-[#04060a] text-xs font-extrabold tracking-wide flex items-center justify-center gap-2 hover:bg-amber-300">
+            <i data-lucide="wand-sparkles" class="w-4 h-4"></i> APPLY GEMINI AI
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="studioUndoBtn" class="liquid-glass-pill py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 disabled:opacity-40"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i> Undo</button>
+            <button id="studioRedoBtn" class="liquid-glass-pill py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 disabled:opacity-40"><i data-lucide="redo-2" class="w-3.5 h-3.5"></i> Redo</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="studioDownloadBtn" class="liquid-glass-pill py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download HD</button>
+            <button id="studioSaveGalleryBtn" class="liquid-glass-pill py-2 rounded-xl text-xs font-semibold text-amber-300 flex items-center justify-center gap-1"><i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> Save to Gallery</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner"  class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 liquid-glass-pill px-4 py-2 rounded-full text-xs font-semibold text-white max-w-[90vw] text-center"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const state = {
+        stream: null,
+        videoTrack: null,
+        capabilities: {},
+        settings: {},
+        facingMode: 'environment',
+        mode: 'PHOTO',
+        aspectRatio: '4:3',
+        gridOn: false,
+        timerSec: 0,
+        flashMode: 'OFF',
+        stabilizerMode: 'OFF',
+        videoQuality: '1080p',
+        videoFps: 30,
+        zoom: 1,
+        zoomMin: 1,
+        zoomMax: 5,
+        zoomOptMax: 1,
+        dialAngleDeg: 0,
+
+        activeFilter: 'none',
+        grading: { brightness: 100, contrast: 100, saturation: 100 },
+        detectedDeviceName: 'Mendeteksi...',
+        customDeviceName: '',
+        deviceName: 'Mendeteksi...',
+        autoEnhance: true,
+        autoSaveToDevice: localStorage.getItem('geminiGlass_autoSaveDevice') !== 'false',
+        livePhotoEnabled: localStorage.getItem('geminiGlass_livePhoto') !== 'false',
+        livePreBuffer: [],
+        liveBufTimer: null,
+        liveBufBusy: false,
+        liveCapturing: false,
+
+        isRecording: false,
+        isPaused: false,
+        mediaRecorder: null,
+        recordedChunks: [],
+        recElapsedMs: 0,
+        recTimerInterval: null,
+        recRafId: null,
+        timelapseIntervalId: null,
+        gyroOffset: { x: 0, y: 0, smoothX: 0, smoothY: 0, hasSensor: false },
+        backendUrl: '/api/enhance',
+        photoFormat: 'image/jpeg',
+        watermark: {
+          enabled: true,
+          appName: 'GEMINI GLASS CAMERA',
+          position: 'bottom-center',
+          size: 'md',
+          opacity: 88,
+          dateFormat: 'dmy-short',
+          missingMode: 'hide',
+          showMeta: true,
+          showTime: true
+        },
+        galleryItems: [],
+        galleryFilter: 'all',
+        currentDetailId: null
+      };
+
+      const FILTERS = [
+        { id: 'none', label: 'Normal', css: '' },
+        { id: 'vivid', label: 'Vivid', css: 'saturate(1.28) contrast(1.08)' },
+        { id: 'cinema', label: 'Cinema', css: 'contrast(1.14) saturate(0.88) sepia(0.12)' },
+        { id: 'cool', label: 'Glass Blue', css: 'saturate(1.1) hue-rotate(-6deg) contrast(1.06)' },
+        { id: 'mono', label: 'Leica B&W', css: 'grayscale(1) contrast(1.22)' },
+        { id: 'warm', label: 'Golden', css: 'sepia(0.22) saturate(1.18) brightness(1.03)' }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const videoEl = $('cameraVideo');
+      const aspectFrame = $('aspectFrame');
+
+      let toastTimeout = null;
+      function showToast(msg, duration = 2600) {
+        const el = $('toastBanner');
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => { el.style.opacity = '0'; }, duration);
+      }
+
+      function formatDateTime(date = new Date()) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const d = String(date.getDate()).padStart(2, '0');
+        const mNum = String(date.getMonth() + 1).padStart(2, '0');
+        const mShort = months[date.getMonth()];
+        const y = date.getFullYear();
+        const hh = String(date.getHours()).padStart(2, '0');
+        const mm = String(date.getMinutes()).padStart(2, '0');
+        let dateStr = `${d} ${mShort} ${y}`;
+        if (state.watermark.dateFormat === 'iso') dateStr = `${y}-${mNum}-${d}`;
+        else if (state.watermark.dateFormat === 'slash') dateStr = `${d}/${mNum}/${y}`;
+        return `${dateStr} · ${hh}:${mm}`;
+      }
+
+      async function detectDeviceName() {
+        let detected = '';
+        try {
+          if (navigator.userAgentData?.getHighEntropyValues) {
+            const uaData = await navigator.userAgentData.getHighEntropyValues(['model', 'platform']);
+            if (uaData.model?.trim()) detected = uaData.model.trim();
+          }
+        } catch (_) {}
+        if (!detected) {
+          const ua = navigator.userAgent || '';
+          const m = ua.match(/Android\s+[\d.]+;\s*([^;)]+)/i);
+          if (m && m[1]) {
+            const raw = m[1].replace(/Build\/.*$/i, '').trim();
+            if (raw && raw.toUpperCase() !== 'K' && raw.length > 2) detected = raw;
+          }
+          if (!detected) {
+            if (/TECNO/i.test(ua)) detected = 'TECNO';
+            else if (/SM-|Samsung/i.test(ua)) detected = 'Samsung Galaxy';
+            else if (/Redmi/i.test(ua)) detected = 'Redmi';
+            else if (/Xiaomi|POCO/i.test(ua)) detected = 'Xiaomi';
+            else if (/OPPO|CPH/i.test(ua)) detected = 'OPPO';
+            else if (/vivo/i.test(ua)) detected = 'vivo';
+            else if (/realme|RMX/i.test(ua)) detected = 'Realme';
+            else if (/Infinix/i.test(ua)) detected = 'Infinix';
+            else if (/iPhone/i.test(ua)) detected = 'iPhone';
+            else if (/Macintosh/i.test(ua)) detected = 'Mac';
+            else if (/Windows/i.test(ua)) detected = 'Windows PC';
+            else detected = 'Desktop Camera';
+          }
+        }
+        state.detectedDeviceName = detected;
+        if (!state.customDeviceName) {
+          state.deviceName = detected;
+          $('wmDeviceNameInput').value = detected;
+          $('wmPreviewDevice').textContent = detected;
+          $('wmModalDevice').textContent = detected;
+          $('infoDetectedDevice').textContent = detected;
+        }
+      }
+
+      const DB_NAME = 'GeminiGlassCameraDB';
+      const STORE_NAME = 'media';
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE_NAME)) req.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      async function saveMediaToDB(item) {
+        try {
+          const db = await openDB();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(item);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+        } catch (_) {}
+      }
+      async function loadMediaFromDB() {
+        try {
+          const db = await openDB();
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          const items = await new Promise((res, rej) => { req.onsuccess = () => res(req.result || []); req.onerror = rej; });
+          state.galleryItems = items.sort((a, b) => b.createdAt - a.createdAt);
+          updateGalleryThumb();
+        } catch (_) {}
+      }
+      async function deleteMediaFromDB(id) {
+        try {
+          const db = await openDB();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+        } catch (_) {}
+      }
+
+      function readCameraTelemetry() {
+        const s = state.videoTrack?.getSettings ? state.videoTrack.getSettings() : {};
+        state.settings = s;
+        let shutter = null;
+        if (typeof s.exposureTime === 'number' && s.exposureTime > 0) {
+          const sec = s.exposureTime > 10 ? s.exposureTime / 10000 : s.exposureTime;
+          shutter = sec < 1 ? `1/${Math.max(1, Math.round(1 / sec))}s` : `${sec.toFixed(1)}s`;
+        }
+        const iso = (typeof s.iso === 'number' && s.iso > 0) ? Math.round(s.iso) : null;
+        const af = (typeof s.focusDistance === 'number' && s.focusDistance > 0) ? `${s.focusDistance.toFixed(1)}m` : null;
+        return { shutter, iso, af };
+      }
+
+      function refreshWatermarkPreview() {
+        const wm = state.watermark;
+        $('liveWatermarkContainer').classList.add('hidden');
+        $('wmPreviewApp').textContent = wm.appName || 'GEMINI GLASS CAMERA';
+        $('wmModalApp').textContent = wm.appName || 'GEMINI GLASS CAMERA';
+        $('wmModalDevice').textContent = state.deviceName;
+        $('wmModalTime').textContent = formatDateTime(new Date());
+      }
+
+      const wmCacheCanvas = document.createElement('canvas');
+      let wmCacheKey = '';
+
+      function drawWatermarkCachedForVideo(ctx, cw, ch, telemetry, timestampDate) {
+        const wm = state.watermark;
+        if (!wm.enabled) return;
+        const minuteKey = `${cw}x${ch}|${state.deviceName}|${wm.appName}|${wm.position}|${wm.size}|${wm.opacity}|${wm.dateFormat}|${wm.missingMode}|${wm.showMeta}|${wm.showTime}|${telemetry.shutter||''}|${telemetry.iso||''}|${telemetry.af||''}|${timestampDate.getMinutes()}`;
+        const scaleFactor = wm.size === 'sm' ? 0.82 : wm.size === 'lg' ? 1.15 : 1.0;
+        const margin = Math.round(cw * 0.032);
+        const pillW = Math.min(cw - margin * 2, Math.round(cw * 0.88 * scaleFactor));
+        const pillH = Math.max(44, Math.round(pillW * 0.115));
+
+        let x = (cw - pillW) / 2;
+        if (wm.position === 'bottom-left') x = margin;
+        else if (wm.position === 'bottom-right') x = cw - pillW - margin;
+        let y = ch - pillH - margin;
+        if (wm.position === 'top-center') y = margin;
+
+        if (wmCacheKey !== minuteKey || wmCacheCanvas.width !== pillW || wmCacheCanvas.height !== pillH) {
+          wmCacheKey = minuteKey;
+          wmCacheCanvas.width = pillW;
+          wmCacheCanvas.height = pillH;
+          const wctx = wmCacheCanvas.getContext('2d');
+          wctx.clearRect(0, 0, pillW, pillH);
+          const radius = pillH / 2;
+
+          wctx.save();
+          wctx.globalAlpha = wm.opacity / 100;
+          wctx.beginPath();
+          if (wctx.roundRect) wctx.roundRect(0, 0, pillW, pillH, radius);
+          else wctx.rect(0, 0, pillW, pillH);
+          const grad = wctx.createLinearGradient(0, 0, 0, pillH);
+          grad.addColorStop(0, 'rgba(30, 41, 59, 0.72)');
+          grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.62)');
+          grad.addColorStop(1, 'rgba(30, 41, 59, 0.72)');
+          wctx.fillStyle = grad;
+          wctx.fill();
+          wctx.lineWidth = Math.max(1.2, pillH * 0.025);
+          wctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+          wctx.stroke();
+
+          const padX = Math.round(pillH * 0.52);
+          const leftFont = Math.max(11, Math.round(pillH * 0.28));
+          const subFont = Math.max(9, Math.round(pillH * 0.19));
+          const metaFont = Math.max(10, Math.round(pillH * 0.23));
+          const timeFont = Math.max(9, Math.round(pillH * 0.19));
+
+          wctx.textBaseline = 'middle';
+          wctx.textAlign = 'left';
+          wctx.fillStyle = '#ffffff';
+          wctx.font = `800 ${leftFont}px Inter, sans-serif`;
+          wctx.fillText(state.deviceName.toUpperCase(), padX, pillH * 0.36);
+
+          wctx.fillStyle = '#93c5fd';
+          wctx.font = `700 ${subFont}px Inter, sans-serif`;
+          wctx.fillText((wm.appName || 'GEMINI GLASS CAMERA').toUpperCase(), padX, pillH * 0.69);
+
+          const parts = [];
+          if (wm.showMeta) {
+            if (telemetry.shutter) parts.push(telemetry.shutter);
+            else if (wm.missingMode === 'dash') parts.push('--');
+            if (telemetry.iso) parts.push(`ISO ${telemetry.iso}`);
+            else if (wm.missingMode === 'dash') parts.push('ISO --');
+            if (telemetry.af) parts.push(`AF ${telemetry.af}`);
+            else if (wm.missingMode === 'dash') parts.push('AF --');
+          }
+          const metaStr = parts.join(' · ');
+          const timeStr = wm.showTime ? formatDateTime(timestampDate) : '';
+          if (metaStr || timeStr) {
+            wctx.textAlign = 'right';
+            const rightX = pillW - padX;
+            if (metaStr && timeStr) {
+              wctx.fillStyle = '#ffffff';
+              wctx.font = `700 ${metaFont}px "JetBrains Mono", monospace`;
+              wctx.fillText(metaStr, rightX, pillH * 0.36);
+              wctx.fillStyle = 'rgba(255,255,255,0.88)';
+              wctx.font = `500 ${timeFont}px "JetBrains Mono", monospace`;
+              wctx.fillText(timeStr, rightX, pillH * 0.69);
+            } else {
+              wctx.fillStyle = '#ffffff';
+              wctx.font = `700 ${metaFont}px "JetBrains Mono", monospace`;
+              wctx.fillText(metaStr || timeStr, rightX, pillH * 0.5);
+            }
+            const rightW = Math.max(metaStr ? wctx.measureText(metaStr).width : 0, timeStr ? wctx.measureText(timeStr).width : 0);
+            const divX = rightX - rightW - Math.round(pillH * 0.28);
+            if (divX > pillW * 0.38) {
+              wctx.beginPath();
+              wctx.moveTo(divX, pillH * 0.24);
+              wctx.lineTo(divX, pillH * 0.76);
+              wctx.lineWidth = 1;
+              wctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+              wctx.stroke();
+            }
+          }
+          wctx.restore();
+        }
+        ctx.drawImage(wmCacheCanvas, x, y);
+      }
+
+      function drawWatermarkOnCanvas(ctx, cw, ch, telemetry, timestampDate) {
+        const wm = state.watermark;
+        if (!wm.enabled) return;
+
+        const scaleFactor = wm.size === 'sm' ? 0.82 : wm.size === 'lg' ? 1.15 : 1.0;
+        const margin = Math.round(cw * 0.032);
+        const pillW = Math.min(cw - margin * 2, Math.round(cw * 0.88 * scaleFactor));
+        const pillH = Math.max(44, Math.round(pillW * 0.115));
+        const radius = pillH / 2;
+
+        let x = (cw - pillW) / 2;
+        if (wm.position === 'bottom-left') x = margin;
+        else if (wm.position === 'bottom-right') x = cw - pillW - margin;
+        let y = ch - pillH - margin;
+        if (wm.position === 'top-center') y = margin;
+
+        ctx.save();
+        ctx.globalAlpha = wm.opacity / 100;
+
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, pillW, pillH, radius);
+        else ctx.rect(x, y, pillW, pillH);
+        ctx.save();
+        ctx.clip();
+        if (typeof ctx.filter !== 'undefined') {
+          ctx.filter = 'blur(14px) saturate(150%) brightness(0.86)';
+          ctx.drawImage(ctx.canvas, x, y, pillW, pillH, x, y, pillW, pillH);
+          ctx.filter = 'none';
+        }
+        const grad = ctx.createLinearGradient(x, y, x, y + pillH);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+        grad.addColorStop(0.55, 'rgba(130, 145, 165, 0.16)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.19)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, pillW, pillH);
+        ctx.restore();
+
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, pillW, pillH, radius);
+        else ctx.rect(x, y, pillW, pillH);
+        ctx.lineWidth = Math.max(1.2, pillH * 0.025);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.stroke();
+
+        const padX = Math.round(pillH * 0.52);
+        const leftFontSize = Math.max(11, Math.round(pillH * 0.28));
+        const subFontSize = Math.max(9, Math.round(pillH * 0.19));
+        const metaFontSize = Math.max(10, Math.round(pillH * 0.23));
+        const timeFontSize = Math.max(9, Math.round(pillH * 0.19));
+
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${leftFontSize}px Inter, sans-serif`;
+        ctx.fillText(state.deviceName.toUpperCase(), x + padX, y + pillH * 0.36);
+
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = `700 ${subFontSize}px Inter, sans-serif`;
+        ctx.fillText((wm.appName || 'GEMINI GLASS CAMERA').toUpperCase(), x + padX, y + pillH * 0.69);
+
+        const parts = [];
+        if (wm.showMeta) {
+          if (telemetry.shutter) parts.push(telemetry.shutter);
+          else if (wm.missingMode === 'dash') parts.push('--');
+          if (telemetry.iso) parts.push(`ISO ${telemetry.iso}`);
+          else if (wm.missingMode === 'dash') parts.push('ISO --');
+          if (telemetry.af) parts.push(`AF ${telemetry.af}`);
+          else if (wm.missingMode === 'dash') parts.push('AF --');
+        }
+        const metaStr = parts.join(' · ');
+        const timeStr = wm.showTime ? formatDateTime(timestampDate) : '';
+
+        if (metaStr || timeStr) {
+          ctx.textAlign = 'right';
+          const rightX = x + pillW - padX;
+          if (metaStr && timeStr) {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `700 ${metaFontSize}px "JetBrains Mono", monospace`;
+            ctx.fillText(metaStr, rightX, y + pillH * 0.36);
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.font = `500 ${timeFontSize}px "JetBrains Mono", monospace`;
+            ctx.fillText(timeStr, rightX, y + pillH * 0.69);
+          } else {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `700 ${metaFontSize}px "JetBrains Mono", monospace`;
+            ctx.fillText(metaStr || timeStr, rightX, y + pillH * 0.5);
+          }
+          const rightW = Math.max(metaStr ? ctx.measureText(metaStr).width : 0, timeStr ? ctx.measureText(timeStr).width : 0);
+          const divX = rightX - rightW - Math.round(pillH * 0.28);
+          if (divX > x + pillW * 0.38) {
+            ctx.beginPath();
+            ctx.moveTo(divX, y + pillH * 0.24);
+            ctx.lineTo(divX, y + pillH * 0.76);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      async function startCamera() {
+        $('cameraErrorCard').classList.add('hidden');
+        if (state.stream) {
+          state.stream.getTracks().forEach((t) => t.stop());
+          state.stream = null;
+          state.videoTrack = null;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          $('cameraErrorCard').classList.remove('hidden');
+          $('cameraErrorMsg').textContent = 'Browser memblokir akses kamera pada konteks non-HTTPS. Jalankan melalui HTTPS atau localhost, atau impor foto ke Galeri.';
+          return;
+        }
+
+        const isVideoMode = ['VIDEO', 'SLOW MOTION', 'TIME LAPSE'].includes(state.mode);
+        let idealW = 1920, idealH = 1080;
+        if (isVideoMode) {
+          if (state.videoQuality === '2160p') { idealW = 3840; idealH = 2160; }
+          else if (state.videoQuality === '720p') { idealW = 1280; idealH = 720; }
+        }
+
+        const videoConstraints = {
+          facingMode: { ideal: state.facingMode },
+          width: { ideal: idealW },
+          height: { ideal: idealH },
+          frameRate: { ideal: isVideoMode ? state.videoFps : 30 }
+        };
+
+        try {
+          let stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: isVideoMode });
+          } catch (_) {
+            stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+          }
+          state.stream = stream;
+          state.videoTrack = stream.getVideoTracks()[0];
+          videoEl.srcObject = stream;
+          await videoEl.play();
+          syncLiveUi();
+          if (state.livePhotoEnabled && !isVideoMode) startLiveBufferLoop();
+          const optMaxStart = state.videoTrack?.getCapabilities?.()?.zoom?.max || 1;
+          const digStart = state.zoom > optMaxStart ? state.zoom / optMaxStart : 1;
+          videoEl.style.transform = `${state.facingMode === 'user' ? 'scaleX(-1) ' : ''}scale(${digStart}) translateZ(0)`;
+
+          if (state.videoTrack?.getCapabilities) {
+            const c = state.videoTrack.getCapabilities();
+            if (c.focusMode?.includes('continuous')) {
+              state.videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+            }
+          }
+
+          inspectCapabilities();
+          refreshWatermarkPreview();
+        } catch (err) {
+          $('cameraErrorCard').classList.remove('hidden');
+          $('cameraErrorMsg').textContent =
+            err.name === 'NotAllowedError'
+              ? 'Izin kamera ditolak. Buka pengaturan situs browser Anda, izinkan kamera, lalu tekan Aktifkan Kamera.'
+              : 'Kamera tidak terdeteksi atau sedang digunakan aplikasi lain. Pastikan menggunakan HTTPS di Android Chrome.';
+        }
+      }
+
+      function inspectCapabilities() {
+        const track = state.videoTrack;
+        state.capabilities = track?.getCapabilities ? (track.getCapabilities() || {}) : {};
+        const s = track?.getSettings ? track.getSettings() : {};
+        $('infoActiveRes').textContent = s.width && s.height ? `${s.width}×${s.height} @ ${Math.round(s.frameRate || 30)}fps` : '--';
+        renderDynamicControls();
+      }
+
+      function renderDynamicControls() {
+        const caps = state.capabilities;
+        const zoomBar = $('zoomBar');
+        zoomBar.innerHTML = '';
+        const hwMin = typeof caps.zoom?.min === 'number' ? caps.zoom.min : 1;
+        const hwMax = typeof caps.zoom?.max === 'number' ? caps.zoom.max : 1;
+        state.zoomMin = hwMin;
+        state.zoomOptMax = hwMax;
+        state.zoomMax = Math.max(hwMax, 5);
+        if (state.zoom < state.zoomMin) state.zoom = state.zoomMin;
+        if (state.zoom > state.zoomMax) state.zoom = state.zoomMax;
+
+        const stops = [1, 2, 3];
+        if (state.zoomMin <= 0.6) stops.unshift(0.5);
+        if (state.zoomMax >= 5) stops.push(5);
+        stops.filter((z) => z >= state.zoomMin - 0.01 && z <= state.zoomMax + 0.01).forEach((z) => {
+          const btn = document.createElement('button');
+          btn.className = `w-7 h-7 rounded-full text-[11px] font-extrabold transition-all flex items-center justify-center ${Math.abs(state.zoom - z) < 0.1 ? 'bg-white/20 text-amber-400 border border-white/25' : 'text-slate-300 hover:text-white'}`;
+          btn.textContent = `${z}x`;
+          btn.addEventListener('click', () => setZoom(z));
+          zoomBar.appendChild(btn);
+        });
+
+        const modes = ['PHOTO', 'VIDEO', 'PORTRAIT', 'NIGHT', 'PRO'];
+        if (caps.frameRate?.max >= 60) modes.push('SLOW MOTION');
+        modes.push('TIME LAPSE');
+        if (caps.focusDistance?.min <= 0.2) modes.push('MACRO');
+        if (!modes.includes(state.mode)) state.mode = 'PHOTO';
+
+        const carousel = $('modeCarousel');
+        carousel.innerHTML = '';
+        modes.forEach((m) => {
+          const btn = document.createElement('button');
+          btn.className = `px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider whitespace-nowrap transition-all ${state.mode === m ? 'bg-white/15 text-amber-400 border border-white/20' : 'text-slate-300 hover:text-white'}`;
+          btn.textContent = m;
+          btn.addEventListener('click', () => setCameraMode(m));
+          carousel.appendChild(btn);
+        });
+
+        const proGrid = $('proControlsGrid');
+        proGrid.innerHTML = '';
+        const addHw = (key, label, unit = '') => {
+          const cap = caps[key];
+          if (!cap || typeof cap.min !== 'number' || typeof cap.max !== 'number') return;
+          const cur = state.settings[key] !== undefined ? state.settings[key] : (cap.min + cap.max) / 2;
+          const wrap = document.createElement('div');
+          wrap.className = 'bg-white/5 rounded-xl p-2 border border-white/10';
+          wrap.innerHTML = `<div class="flex justify-between text-[10px] mb-1"><span class="font-semibold text-slate-300">${label}</span><span class="font-mono-tech text-blue-300" id="val_${key}">${Math.round(cur)}${unit}</span></div><input type="range" min="${cap.min}" max="${cap.max}" step="${cap.step || ((cap.max - cap.min) / 50)}" value="${cur}" class="w-full glass-slider" />`;
+          wrap.querySelector('input').addEventListener('input', async (e) => {
+            const v = Number(e.target.value);
+            $(`val_${key}`).textContent = `${Math.round(v)}${unit}`;
+            await applyTrackConstraint(key, v);
+          });
+          proGrid.appendChild(wrap);
+        };
+        addHw('iso', 'ISO');
+        addHw('exposureTime', 'Shutter');
+        addHw('exposureCompensation', 'EV', ' EV');
+        addHw('focusDistance', 'Manual Focus', 'm');
+        addHw('colorTemperature', 'White Balance', 'K');
+        addHw('sharpness', 'Sharpness');
+
+        const addGr = (key, label, min, max) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'bg-white/5 rounded-xl p-2 border border-white/10';
+          wrap.innerHTML = `<div class="flex justify-between text-[10px] mb-1"><span class="font-semibold text-slate-300">${label}</span><span class="font-mono-tech text-blue-300" id="val_g_${key}">${state.grading[key]}%</span></div><input type="range" min="${min}" max="${max}" value="${state.grading[key]}" class="w-full glass-slider" />`;
+          wrap.querySelector('input').addEventListener('input', (e) => {
+            state.grading[key] = Number(e.target.value);
+            $(`val_g_${key}`).textContent = `${state.grading[key]}%`;
+            applyPreviewVisualFilters();
+          });
+          proGrid.appendChild(wrap);
+        };
+        addGr('brightness', 'Brightness', 60, 140);
+        addGr('contrast', 'Contrast', 70, 140);
+        addGr('saturation', 'Saturation', 0, 160);
+      }
+
+      async function applyTrackConstraint(key, value) {
+        if (!state.videoTrack) return;
+        try {
+          const adv = {};
+          if (key === 'focusDistance') adv.focusMode = 'manual';
+          if (key === 'colorTemperature') adv.whiteBalanceMode = 'manual';
+          if (key === 'exposureTime' || key === 'iso') adv.exposureMode = 'manual';
+          adv[key] = value;
+          await state.videoTrack.applyConstraints({ advanced: [adv] });
+        } catch (_) {}
+      }
+
+      let _zoomConstraintTimer = null;
+      function updateZoomDialUI() {
+        const z = state.zoom;
+        const isDigital = z > state.zoomOptMax + 0.02 || !state.capabilities.zoom;
+        const dialVal = $('zoomDialValue'), dialMode = $('zoomDialMode'), note = $('zoomQualityNote'), ring = $('zoomDialRing');
+        if (dialVal) dialVal.textContent = `${z.toFixed(1)}x`;
+        if (dialMode) {
+          dialMode.textContent = isDigital && z > 1.02 ? 'DIGITAL' : (state.capabilities.zoom ? 'OPTIK' : 'DIGITAL');
+          dialMode.className = `text-[8px] font-bold tracking-wider uppercase ${isDigital && z > 1.02 ? 'text-amber-300' : 'text-sky-300'}`;
+        }
+        if (note) {
+          if (isDigital && z > 1.02) {
+            note.textContent = `DIGITAL ${z.toFixed(1)}x · Kualitas dapat menurun`;
+            note.className = 'px-2.5 py-0.5 rounded-full bg-amber-950/70 border border-amber-400/40 text-[10px] font-semibold text-amber-300';
+          } else {
+            note.textContent = `${state.capabilities.zoom ? 'OPTIK' : 'STANDARD'} · ${z.toFixed(1)}x`;
+            note.className = 'px-2.5 py-0.5 rounded-full bg-black/55 border border-white/15 text-[10px] font-semibold text-sky-300';
+          }
+        }
+        if (ring) {
+          const norm = Math.log(Math.max(0.5, z) / Math.max(0.5, state.zoomMin)) / Math.max(0.1, Math.log(state.zoomMax / Math.max(0.5, state.zoomMin)));
+          state.dialAngleDeg = Math.round(norm * 270);
+          ring.style.transform = `rotate(${state.dialAngleDeg}deg)`;
+        }
+      }
+
+      async function setZoom(z, skipFullRender = false) {
+        const clamped = Math.min(state.zoomMax, Math.max(state.zoomMin, Number(z) || 1));
+        state.zoom = Math.round(clamped * 20) / 20;
+        const optMax = state.capabilities.zoom?.max || 1;
+        const optMin = state.capabilities.zoom?.min || 1;
+        if (state.videoTrack && state.capabilities.zoom) {
+          const hwVal = Math.min(optMax, Math.max(optMin, state.zoom));
+          if (!_zoomConstraintTimer) {
+            applyTrackConstraint('zoom', hwVal);
+            _zoomConstraintTimer = setTimeout(() => { _zoomConstraintTimer = null; }, 35);
+          }
+        }
+        const digScale = state.zoom > optMax ? state.zoom / optMax : 1;
+        const mirror = state.facingMode === 'user' ? 'scaleX(-1) ' : '';
+        videoEl.style.transform = `${mirror}scale(${digScale}) translateZ(0)`;
+        updateZoomDialUI();
+        if (!skipFullRender) renderDynamicControls();
+      }
+
+      function applyPreviewVisualFilters() {
+        const filterObj = FILTERS.find((f) => f.id === state.activeFilter);
+        const modeCss = state.mode === 'NIGHT' ? 'brightness(1.12) contrast(1.06)' : state.mode === 'PORTRAIT' ? 'contrast(1.04) saturate(1.08)' : '';
+        const isDef = state.grading.brightness === 100 && state.grading.contrast === 100 && state.grading.saturation === 100;
+        const grCss = isDef ? '' : `brightness(${state.grading.brightness}%) contrast(${state.grading.contrast}%) saturate(${state.grading.saturation}%)`;
+        const combined = [grCss, filterObj?.css || '', modeCss].filter(Boolean).join(' ');
+        videoEl.style.filter = combined || 'none';
+      }
+
+      function setCameraMode(mode) {
+        const wasVideo = ['VIDEO', 'SLOW MOTION', 'TIME LAPSE'].includes(state.mode);
+        const isVideo = ['VIDEO', 'SLOW MOTION', 'TIME LAPSE'].includes(mode);
+        state.mode = mode;
+        
+        syncLiveUi();
+        if (state.livePhotoEnabled && !['VIDEO', 'TIME LAPSE', 'SLOW MOTION'].includes(state.mode)) startLiveBufferLoop(); else stopLiveBufferLoop();
+        if (mode === 'SLOW MOTION' && state.capabilities.frameRate?.max >= 60) state.videoFps = 60;
+        $('proDrawer').classList.toggle('hidden', mode !== 'PRO');
+        $('stabilizerBtn').classList.toggle('hidden', !isVideo);
+        $('stabilizerBtn').classList.toggle('flex', isVideo);
+        $('videoQualityBtn').classList.toggle('hidden', !isVideo);
+        $('shutterInner').classList.toggle('shutter-inner-video', isVideo);
+        $('topLeftReadout').classList.toggle('hidden', isVideo);
+        $('shutterInner').classList.toggle('video-ready', isVideo);
+        applyPreviewVisualFilters();
+        renderDynamicControls();
+        if (wasVideo !== isVideo) startCamera();
+      }
+
+      function initMotionSensors() {
+        if (typeof DeviceMotionEvent !== 'undefined') {
+          window.addEventListener('devicemotion', (e) => {
+            const rot = e.rotationRate;
+            if (rot && (rot.alpha !== null || rot.beta !== null)) {
+              state.gyroOffset.hasSensor = true;
+              const gain = state.stabilizerMode === 'HIGH' ? 1.8 : 1.0;
+              state.gyroOffset.x = Math.max(-28, Math.min(28, (rot.gamma || 0) * 0.25 * gain));
+              state.gyroOffset.y = Math.max(-28, Math.min(28, (rot.beta || 0) * 0.25 * gain));
+            }
+          });
+        }
+      }
+
+      function getTargetDimensions(srcW, srcH) {
+        let targetW = srcW, targetH = srcH;
+        if (state.aspectRatio === '1:1') { const s = Math.min(srcW, srcH); targetW = s; targetH = s; }
+        else if (state.aspectRatio === '16:9') {
+          if (srcW / srcH > 16 / 9) targetW = Math.round(srcH * (16 / 9)); else targetH = Math.round(srcW * (9 / 16));
+        } else if (state.aspectRatio === '4:3') {
+          if (srcW / srcH > 4 / 3) targetW = Math.round(srcH * (4 / 3)); else targetH = Math.round(srcW * (3 / 4));
+        }
+        return { targetW, targetH };
+      }
+
+      async function triggerShutter() {
+        const isVideo = ['VIDEO', 'SLOW MOTION', 'TIME LAPSE'].includes(state.mode);
+        if (isVideo) {
+          if (state.isRecording) stopVideoRecording(); else startVideoRecording();
+          return;
+        }
+        if (state.timerSec > 0) {
+          $('timerOverlay').classList.remove('hidden'); $('timerOverlay').classList.add('flex');
+          for (let i = state.timerSec; i > 0; i--) { $('timerCountText').textContent = String(i); await new Promise((r) => setTimeout(r, 1000)); }
+          $('timerOverlay').classList.add('hidden'); $('timerOverlay').classList.remove('flex');
+        }
+        await capturePhoto();
+      }
+
+      function saveBlobToDeviceGallery(blobOrUrl, filename) {
+        if (!state.autoSaveToDevice || !blobOrUrl) return;
+        try {
+          const a = document.createElement('a');
+          let objectUrl = null;
+          if (blobOrUrl instanceof Blob) {
+            objectUrl = URL.createObjectURL(blobOrUrl);
+            a.href = objectUrl;
+          } else {
+            a.href = blobOrUrl;
+          }
+          a.download = filename;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          if (objectUrl) setTimeout(() => URL.revokeObjectURL(objectUrl), 15000);
+        } catch (_) {}
+      }
+
+      function syncLiveUi() {
+        const isPhotoMode = !['VIDEO', 'TIME LAPSE', 'SLOW MOTION'].includes(state.mode);
+        const btn = $('livePhotoBtn');
+        const badge = $('liveStatusBadge');
+        if (btn) {
+          btn.classList.toggle('hidden', !isPhotoMode);
+          btn.classList.toggle('liquid-btn-active', state.livePhotoEnabled);
+          btn.classList.toggle('text-white', state.livePhotoEnabled);
+          btn.classList.toggle('text-slate-400', !state.livePhotoEnabled);
+        }
+        if (badge) {
+          if (isPhotoMode && state.livePhotoEnabled) {
+            badge.classList.remove('hidden'); badge.classList.add('flex');
+          } else {
+            badge.classList.add('hidden'); badge.classList.remove('flex');
+          }
+        }
+      }
+
+      function clearLiveBuffer() {
+        while (state.livePreBuffer.length) {
+          const f = state.livePreBuffer.shift();
+          try { f.bitmap?.close(); } catch (_) {}
+        }
+      }
+
+      function startLiveBufferLoop() {
+        stopLiveBufferLoop();
+        if (!state.livePhotoEnabled) return;
+        state.liveBufTimer = setInterval(async () => {
+          if (!state.livePhotoEnabled || state.isRecording || state.liveCapturing || state.liveBufBusy) return;
+          if (['VIDEO', 'TIME LAPSE', 'SLOW MOTION'].includes(state.mode)) return;
+          if (!videoEl.videoWidth || videoEl.readyState < 2) return;
+          state.liveBufBusy = true;
+          try {
+            const bmp = await createImageBitmap(videoEl);
+            state.livePreBuffer.push({ bitmap: bmp, ts: performance.now() });
+            while (state.livePreBuffer.length > 22) {
+              const old = state.livePreBuffer.shift();
+              try { old.bitmap?.close(); } catch (_) {}
+            }
+          } catch (_) {} finally {
+            state.liveBufBusy = false;
+          }
+        }, 70);
+      }
+
+      function stopLiveBufferLoop() {
+        if (state.liveBufTimer) { clearInterval(state.liveBufTimer); state.liveBufTimer = null; }
+        clearLiveBuffer();
+      }
+
+      async function collectPostShutterFrames(durationMs = 1550) {
+        const frames = [];
+        const start = performance.now();
+        while (performance.now() - start < durationMs) {
+          if (videoEl.videoWidth && videoEl.readyState >= 2) {
+            try {
+              const bmp = await createImageBitmap(videoEl);
+              frames.push({ bitmap: bmp, ts: performance.now() });
+            } catch (_) {}
+          }
+          await new Promise((r) => setTimeout(r, 70));
+        }
+        return frames;
+      }
+
+      // True-Color 960p HD Live Frame Player + Adaptive Median-Cut Dithered 600p GIF89a Encoder
+      function _buildAdaptivePalette(rgbaFrames, w, h) {
+        const hist = new Uint32Array(32768);
+        const step = Math.max(1, Math.floor((w * h) / 4500));
+        const fStep = Math.max(1, Math.floor(rgbaFrames.length / 6));
+        for (let f = 0; f < rgbaFrames.length; f += fStep) {
+          const rgba = rgbaFrames[f];
+          for (let p = 0; p < w * h; p += step) {
+            const j = p * 4;
+            hist[((rgba[j] >> 3) << 10) | ((rgba[j + 1] >> 3) << 5) | (rgba[j + 2] >> 3)]++;
+          }
+        }
+        const pts = [];
+        for (let k = 0; k < 32768; k++) {
+          if (hist[k] > 0) pts.push({ r: (k >> 10) & 31, g: (k >> 5) & 31, b: k & 31, c: hist[k] });
+        }
+        const makeBox = (arr) => {
+          let rMin = 31, rMax = 0, gMin = 31, gMax = 0, bMin = 31, bMax = 0, total = 0;
+          for (let i = 0; i < arr.length; i++) {
+            const p = arr[i];
+            if (p.r < rMin) rMin = p.r; if (p.r > rMax) rMax = p.r;
+            if (p.g < gMin) gMin = p.g; if (p.g > gMax) gMax = p.g;
+            if (p.b < bMin) bMin = p.b; if (p.b > bMax) bMax = p.b;
+            total += p.c;
+          }
+          return { arr, rMin, rMax, gMin, gMax, bMin, bMax, total };
+        };
+        const boxes = pts.length ? [makeBox(pts)] : [];
+        while (boxes.length < 256) {
+          let bestIdx = -1, bestRange = 0;
+          for (let i = 0; i < boxes.length; i++) {
+            const bx = boxes[i];
+            if (bx.arr.length < 2) continue;
+            const range = Math.max(bx.rMax - bx.rMin, bx.gMax - bx.gMin, bx.bMax - bx.bMin);
+            if (range > bestRange) { bestRange = range; bestIdx = i; }
+          }
+          if (bestIdx === -1) break;
+          const bx = boxes.splice(bestIdx, 1)[0];
+          const rSpan = bx.rMax - bx.rMin, gSpan = bx.gMax - bx.gMin, bSpan = bx.bMax - bx.bMin;
+          const axis = rSpan >= gSpan && rSpan >= bSpan ? 'r' : (gSpan >= bSpan ? 'g' : 'b');
+          bx.arr.sort((a, b) => a[axis] - b[axis]);
+          const half = bx.total / 2;
+          let acc = 0, split = 1;
+          for (let i = 0; i < bx.arr.length - 1; i++) {
+            acc += bx.arr[i].c;
+            if (acc >= half) { split = i + 1; break; }
+          }
+          boxes.push(makeBox(bx.arr.slice(0, split)), makeBox(bx.arr.slice(split)));
+        }
+        const palette = new Uint8Array(256 * 3);
+        const palCount = Math.max(1, boxes.length);
+        for (let i = 0; i < boxes.length; i++) {
+          let sr = 0, sg = 0, sb = 0, sc = 0;
+          const arr = boxes[i].arr;
+          for (let j = 0; j < arr.length; j++) { sr += arr[j].r * arr[j].c; sg += arr[j].g * arr[j].c; sb += arr[j].b * arr[j].c; sc += arr[j].c; }
+          palette[i * 3] = Math.min(255, Math.round((sr / sc) * 8.225));
+          palette[i * 3 + 1] = Math.min(255, Math.round((sg / sc) * 8.225));
+          palette[i * 3 + 2] = Math.min(255, Math.round((sb / sc) * 8.225));
+        }
+        const lut = new Int16Array(32768).fill(-1);
+        const mapRgb = (r, g, b) => {
+          const k = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+          const cached = lut[k];
+          if (cached !== -1) return cached;
+          let best = 0, bestD = 1e9;
+          for (let i = 0; i < palCount; i++) {
+            const dr = r - palette[i * 3], dg = g - palette[i * 3 + 1], db = b - palette[i * 3 + 2];
+            const d = dr * dr + dg * dg + db * db;
+            if (d < bestD) { bestD = d; best = i; }
+          }
+          lut[k] = best;
+          return best;
+        };
+        return { palette, mapRgb };
+      }
+
+      function _lzwEncodeGif(indices) {
+        const clearCode = 256, eoiCode = 257;
+        const out = [];
+        let curByte = 0, curBits = 0;
+        const writeBits = (code, bits) => {
+          curByte |= (code << curBits);
+          curBits += bits;
+          while (curBits >= 8) { out.push(curByte & 0xFF); curByte >>= 8; curBits -= 8; }
+        };
+        let codeSize = 9, nextCode = 258;
+        const dict = new Map();
+        writeBits(clearCode, codeSize);
+        let prefix = indices[0];
+        for (let i = 1; i < indices.length; i++) {
+          const k = indices[i], key = (prefix << 8) | k;
+          const hit = dict.get(key);
+          if (hit !== undefined) { prefix = hit; }
+          else {
+            writeBits(prefix, codeSize);
+            if (nextCode < 4096) {
+              dict.set(key, nextCode++);
+              if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+            } else {
+              writeBits(clearCode, codeSize);
+              dict.clear(); codeSize = 9; nextCode = 258;
+            }
+            prefix = k;
+          }
+        }
+        writeBits(prefix, codeSize);
+        writeBits(eoiCode, codeSize);
+        if (curBits > 0) out.push(curByte & 0xFF);
+        return out;
+      }
+
+      async function encodeLivePhotoFrames(frames, telemetry, nowDate) {
+        if (!frames.length) return null;
+        const firstBmp = frames[0].bitmap;
+        const srcW = firstBmp.width, srcH = firstBmp.height;
+        const { targetW: rawW, targetH: rawH } = getTargetDimensions(srcW, srcH);
+        const maxLong = Math.max(rawW, rawH);
+
+        // 1. Render True-Color 960p HD frames for crisp in-app Live Player
+        const hdScale = maxLong > 960 ? 960 / maxLong : 1;
+        const hdW = Math.max(2, Math.round(rawW * hdScale));
+        const hdH = Math.max(2, Math.round(rawH * hdScale));
+
+        // 2. Render 600p frames for Adaptive-Palette Dithered GIF export
+        const gifScale = maxLong > 600 ? 600 / maxLong : 1;
+        const gifW = Math.max(2, Math.round(rawW * gifScale));
+        const gifH = Math.max(2, Math.round(rawH * gifScale));
+
+        const optMax = state.capabilities.zoom?.max || 1;
+        const digZoom = state.zoom > optMax ? state.zoom / optMax : 1;
+        const cropW = rawW / digZoom, cropH = rawH / digZoom;
+        const sx = (srcW - cropW) / 2, sy = (srcH - cropH) / 2;
+
+        const hdCanvas = document.createElement('canvas');
+        hdCanvas.width = hdW; hdCanvas.height = hdH;
+        const hdCtx = hdCanvas.getContext('2d');
+
+        const gifCanvas = document.createElement('canvas');
+        gifCanvas.width = gifW; gifCanvas.height = gifH;
+        const gifCtx = gifCanvas.getContext('2d', { willReadFrequently: true });
+
+        const vFilter = videoEl.style.filter && videoEl.style.filter !== 'none' ? videoEl.style.filter : '';
+        const hdBlobs = [];
+        const gifRgbaFrames = [];
+
+        for (let f = 0; f < frames.length; f++) {
+          const bmp = frames[f].bitmap;
+          hdCtx.imageSmoothingEnabled = true;
+          hdCtx.imageSmoothingQuality = 'high';
+          hdCtx.save();
+          if (vFilter) hdCtx.filter = vFilter;
+          if (state.facingMode === 'user') { hdCtx.translate(hdW, 0); hdCtx.scale(-1, 1); }
+          hdCtx.drawImage(bmp, sx, sy, cropW, cropH, 0, 0, hdW, hdH);
+          hdCtx.restore();
+          drawWatermarkCachedForVideo(hdCtx, hdW, hdH, telemetry, nowDate);
+          try { bmp.close(); } catch (_) {}
+
+          const hdBlob = await new Promise((r) => hdCanvas.toBlob(r, 'image/jpeg', 0.90));
+          if (hdBlob) hdBlobs.push(hdBlob);
+
+          gifCtx.imageSmoothingEnabled = true;
+          gifCtx.imageSmoothingQuality = 'high';
+          gifCtx.drawImage(hdCanvas, 0, 0, gifW, gifH);
+          gifRgbaFrames.push(gifCtx.getImageData(0, 0, gifW, gifH).data);
+        }
+
+        const { palette, mapRgb } = _buildAdaptivePalette(gifRgbaFrames, gifW, gifH);
+        const bayer4 = [ -6, 2, -4, 4, 6, -2, 8, 0, -3, 5, -5, 3, 7, -1, 5, 1 ];
+
+        const bytes = [];
+        const pushStr = (s) => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); };
+        const push16 = (v) => { bytes.push(v & 0xFF, (v >> 8) & 0xFF); };
+        pushStr('GIF89a');
+        push16(gifW); push16(gifH);
+        bytes.push(0xF7, 0x00, 0x00);
+        for (let i = 0; i < palette.length; i++) bytes.push(palette[i]);
+        bytes.push(0x21, 0xFF, 0x0B); pushStr('NETSCAPE2.0'); bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
+
+        const idxBuf = new Uint8Array(gifW * gifH);
+        for (let f = 0; f < gifRgbaFrames.length; f++) {
+          const rgba = gifRgbaFrames[f];
+          for (let y = 0; y < gifH; y++) {
+            const row = y * gifW;
+            const by = (y & 3) << 2;
+            for (let x = 0; x < gifW; x++) {
+              const p = row + x, j = p << 2;
+              const d = bayer4[by + (x & 3)];
+              const r = Math.min(255, Math.max(0, rgba[j] + d));
+              const g = Math.min(255, Math.max(0, rgba[j + 1] + d));
+              const b = Math.min(255, Math.max(0, rgba[j + 2] + d));
+              idxBuf[p] = mapRgb(r, g, b);
+            }
+          }
+          bytes.push(0x21, 0xF9, 0x04, 0x00); push16(8); bytes.push(0x00, 0x00);
+          bytes.push(0x2C); push16(0); push16(0); push16(gifW); push16(gifH); bytes.push(0x00, 0x08);
+          const lzw = _lzwEncodeGif(idxBuf);
+          for (let off = 0; off < lzw.length; off += 255) {
+            const chunkLen = Math.min(255, lzw.length - off);
+            bytes.push(chunkLen);
+            for (let k = 0; k < chunkLen; k++) bytes.push(lzw[off + k]);
+          }
+          bytes.push(0x00);
+        }
+        bytes.push(0x3B);
+        return {
+          gifBlob: new Blob([new Uint8Array(bytes)], { type: 'image/gif' }),
+          hdBlobs,
+          hdW,
+          hdH
+        };
+      }
+
+      async function syncRecordingFlash(active) {
+        const shouldLight = active && state.flashMode !== 'OFF';
+        if (state.facingMode === 'environment') {
+          if (state.capabilities.torch) {
+            await applyTrackConstraint('torch', shouldLight);
+          } else if (shouldLight) {
+            showToast('Perangkat ini tidak mendukung lampu flash saat merekam.');
+          }
+        } else {
+          $('screenFlashOverlay').style.opacity = shouldLight ? '0.85' : '0';
+        }
+      }
+
+      async function capturePhoto() {
+        if (!videoEl.videoWidth) { showToast('Kamera belum aktif.'); return; }
+
+        const isLive = state.livePhotoEnabled && !['VIDEO', 'TIME LAPSE', 'SLOW MOTION'].includes(state.mode);
+        let preFrames = [];
+        let postFramesPromise = null;
+        if (isLive) {
+          state.liveCapturing = true;
+          preFrames = state.livePreBuffer.splice(0, state.livePreBuffer.length);
+          $('liveIconRing').classList.add('animate-spin');
+          $('liveStatusText').textContent = 'LIVE · MEREKAM...';
+          const neededPostMs = preFrames.length < 8 ? 2200 : 1550;
+          postFramesPromise = collectPostShutterFrames(neededPostMs);
+        }
+
+        if (state.flashMode === 'ON' || state.flashMode === 'AUTO') {
+          if (state.capabilities.torch && state.facingMode === 'environment') {
+            await applyTrackConstraint('torch', true); await new Promise((r) => setTimeout(r, 180));
+          } else if (state.facingMode === 'user') {
+            $('screenFlashOverlay').style.opacity = '0.85'; await new Promise((r) => setTimeout(r, 140));
+          }
+        }
+
+        let sourceMedia = videoEl, srcW = videoEl.videoWidth, srcH = videoEl.videoHeight, bitmapToClose = null;
+        if (typeof window.ImageCapture === 'function' && state.videoTrack) {
+          try {
+            const ic = new ImageCapture(state.videoTrack);
+            let photoOpts;
+            if (ic.getPhotoCapabilities) {
+              const pCaps = await ic.getPhotoCapabilities().catch(() => null);
+              if (pCaps?.imageWidth?.max && pCaps?.imageHeight?.max) photoOpts = { imageWidth: pCaps.imageWidth.max, imageHeight: pCaps.imageHeight.max };
+            }
+            const photoBlob = await ic.takePhoto(photoOpts);
+            bitmapToClose = await createImageBitmap(photoBlob);
+            sourceMedia = bitmapToClose; srcW = bitmapToClose.width; srcH = bitmapToClose.height;
+          } catch (_) {}
+        }
+
+        const { targetW: baseW, targetH: baseH } = getTargetDimensions(srcW, srcH);
+        const optMax = state.capabilities.zoom?.max || 1;
+        const digZoom = state.zoom > optMax ? state.zoom / optMax : 1;
+        const cropW = baseW / digZoom;
+        const cropH = baseH / digZoom;
+        const sx = (srcW - cropW) / 2;
+        const sy = (srcH - cropH) / 2;
+
+        // Enforce minimum HD output resolution even at 5x zoom (no blurry low-res crop)
+        const minLongEdge = 1920;
+        const curLongEdge = Math.max(cropW, cropH);
+        const hdScale = curLongEdge < minLongEdge ? (minLongEdge / curLongEdge) : 1;
+        const targetW = Math.round(cropW * hdScale);
+        const targetH = Math.round(cropH * hdScale);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW; canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        ctx.save();
+        if (videoEl.style.filter && videoEl.style.filter !== 'none') ctx.filter = videoEl.style.filter;
+        if (state.facingMode === 'user') { ctx.translate(targetW, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(sourceMedia, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+        ctx.restore();
+        if (bitmapToClose?.close) bitmapToClose.close();
+
+        if (state.flashMode === 'ON' || state.flashMode === 'AUTO') {
+          if (state.capabilities.torch && state.facingMode === 'environment') await applyTrackConstraint('torch', false);
+          $('screenFlashOverlay').style.opacity = '0';
+        }
+
+        // Flagship computational clarity: edge-preserving denoise + micro-texture sharpen + dynamic shadow/dehaze curve
+        if (targetW * targetH <= 16000000) {
+          try {
+            const imgData = ctx.getImageData(0, 0, targetW, targetH);
+            const d = imgData.data, copy = new Uint8ClampedArray(d), row = targetW * 4;
+            // Precompute subtle S-curve + shadow lift LUT for crisp natural dynamic range
+            const lut = new Uint8ClampedArray(256);
+            for (let v = 0; v < 256; v++) {
+              const n = v / 255;
+              const lifted = Math.pow(n, 0.94); // gentle shadow lift
+              const sCurve = lifted < 0.5
+                ? 0.5 * Math.pow(2 * lifted, 1.06)
+                : 1 - 0.5 * Math.pow(2 * (1 - lifted), 1.06);
+              lut[v] = Math.min(255, Math.max(0, Math.round(sCurve * 255)));
+            }
+            const sharpAmt = digZoom > 1 ? 0.62 : 0.46;
+            for (let y = 1; y < targetH - 1; y++) {
+              const yOff = y * row;
+              for (let x = 1; x < targetW - 1; x++) {
+                const i = yOff + x * 4;
+                for (let c = 0; c < 3; c++) {
+                  const center = copy[i + c];
+                  const blur = (
+                    copy[i - 4 + c] + copy[i + 4 + c] +
+                    copy[i - row + c] + copy[i + row + c] +
+                    copy[i - row - 4 + c] + copy[i - row + 4 + c] +
+                    copy[i + row - 4 + c] + copy[i + row + 4 + c]
+                  ) * 0.125;
+                  const diff = center - blur;
+                  let val;
+                  if (Math.abs(diff) < 4.5) {
+                    // Smooth fine sensor grain on flat surfaces
+                    val = center * 0.72 + blur * 0.28;
+                  } else {
+                    // Crisp micro-texture & edge sharpening without haloing
+                    val = center + Math.max(-28, Math.min(28, diff * sharpAmt));
+                  }
+                  d[i + c] = lut[Math.min(255, Math.max(0, Math.round(val)))];
+                }
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+          } catch (_) {}
+        }
+
+        const telemetry = readCameraTelemetry();
+        const nowDate = new Date();
+        drawWatermarkOnCanvas(ctx, targetW, targetH, telemetry, nowDate);
+
+        const mime = state.photoFormat || 'image/jpeg';
+        const ext = mime === 'image/png' ? 'png' : 'jpg';
+        const photoBlob = await new Promise((resolve) => canvas.toBlob(resolve, mime, 0.98));
+        const dataUrl = canvas.toDataURL(mime, 0.98);
+        const ts = nowDate.getTime();
+        const item = {
+          id: `photo_${ts}`,
+          type: 'photo', mimeType: mime, dataUrl, enhancedDataUrl: null,
+          isLivePhoto: isLive, liveVideoBlob: null, liveVideoMime: null, liveEncoding: isLive,
+          width: targetW, height: targetH, device: state.deviceName, createdAt: ts
+        };
+
+        state.galleryItems.unshift(item);
+        await saveMediaToDB(item);
+        updateGalleryThumb();
+        if (!isLive) {
+          saveBlobToDeviceGallery(photoBlob || dataUrl, `GEMINI_GLASS_${ts}.${ext}`);
+        }
+
+        if (isLive && postFramesPromise) {
+          showToast('Merekam gerakan Live Photo...');
+          postFramesPromise.then(async (postFrames) => {
+            const allFrames = [...preFrames, ...postFrames];
+            try {
+              const liveRes = await encodeLivePhotoFrames(allFrames, telemetry, nowDate);
+              if (liveRes?.gifBlob) {
+                item.liveVideoBlob = liveRes.gifBlob;
+                item.liveVideoMime = 'image/gif';
+                item.liveHdBlobs = liveRes.hdBlobs;
+                item.liveHdW = liveRes.hdW;
+                item.liveHdH = liveRes.hdH;
+                item._liveGifUrl = URL.createObjectURL(liveRes.gifBlob);
+                item.liveEncoding = false;
+                await saveMediaToDB(item);
+                updateGalleryThumb();
+                saveBlobToDeviceGallery(liveRes.gifBlob, `GEMINI_GLASS_LIVE_${ts}.gif`);
+                if (!$('galleryModal').classList.contains('hidden')) {
+                  renderGalleryGrid();
+                  if (state.currentDetailId === item.id) openGalleryDetail(item.id);
+                }
+                showToast('Live Photo bergerak (.GIF) tersimpan ke Galeri!');
+              }
+            } catch (_) {
+              item.liveEncoding = false;
+            } finally {
+              state.liveCapturing = false;
+              $('liveIconRing').classList.remove('animate-spin');
+              $('liveStatusText').textContent = 'LIVE';
+            }
+          });
+        }
+
+        if (state.autoEnhance) {
+          if (!isLive) showToast(state.autoSaveToDevice ? 'Foto langsung masuk galeri — menjernihkan Gemini AI...' : 'Foto tersimpan — menjernihkan otomatis Gemini AI...');
+          autoEnhancePhoto(item);
+        } else if (!isLive) {
+          showToast(state.autoSaveToDevice ? 'Foto langsung tersimpan ke Galeri HP!' : 'Foto tersimpan dengan Liquid Glass Watermark!');
+        }
+      }
+
+      async function startVideoRecording() {
+        if (!videoEl.videoWidth) { showToast('Kamera belum aktif.'); return; }
+        if (state.stabilizerMode !== 'OFF' && state.capabilities.imageStabilization) await applyTrackConstraint('imageStabilization', true);
+        await syncRecordingFlash(true);
+
+        const srcW = videoEl.videoWidth, srcH = videoEl.videoHeight;
+        const { targetW: rawW, targetH: rawH } = getTargetDimensions(srcW, srcH);
+        // Cap recording canvas at 1920px long edge so mobile GPU encodes smoothly at locked 30/60fps
+        const maxLong = Math.max(rawW, rawH);
+        const targetCap = state.videoQuality === '2160p' ? 1920 : 1280;
+        const recScale = maxLong > targetCap ? targetCap / maxLong : 1;
+        const targetW = Math.round(rawW * recScale);
+        const targetH = Math.round(rawH * recScale);
+        const sx = (srcW - rawW) / 2, sy = (srcH - rawH) / 2;
+
+        const recCanvas = document.createElement('canvas');
+        recCanvas.width = targetW; recCanvas.height = targetH;
+        const ctx = recCanvas.getContext('2d', { alpha: false, desynchronized: true });
+
+        state.isRecording = true; state.isPaused = false; state.recordedChunks = []; state.recElapsedMs = 0;
+        $('shutterInner').classList.add('video-recording');
+        $('recIndicator').classList.remove('hidden'); $('recIndicator').classList.add('flex');
+
+        let cachedTel = readCameraTelemetry();
+        let lastTelTs = 0;
+        const optMaxV = state.capabilities.zoom?.max || 1;
+        const digZoomV = state.zoom > optMaxV ? state.zoom / optMaxV : 1;
+        const vFilter = videoEl.style.filter && videoEl.style.filter !== 'none' ? videoEl.style.filter : '';
+        const mergedFilter = [vFilter, digZoomV > 1 ? 'contrast(1.05)' : ''].filter(Boolean).join(' ');
+
+        const drawFrame = () => {
+          if (!state.isRecording) return;
+          if (!state.isPaused) {
+            const nowTs = performance.now();
+            if (nowTs - lastTelTs > 1000) {
+              cachedTel = readCameraTelemetry();
+              lastTelTs = nowTs;
+            }
+            const curOptMaxV = state.capabilities.zoom?.max || 1;
+            const curDigZoomV = state.zoom > curOptMaxV ? state.zoom / curOptMaxV : 1;
+            const curFilterV = [vFilter, curDigZoomV > 1 ? 'contrast(1.05)' : ''].filter(Boolean).join(' ');
+            const stabRatio = state.stabilizerMode === 'STANDARD' ? 0.94 : state.stabilizerMode === 'HIGH' ? 0.88 : 1.0;
+            const cropRatio = stabRatio / curDigZoomV;
+            let ox = 0, oy = 0;
+            if (state.stabilizerMode !== 'OFF' && state.gyroOffset.hasSensor) {
+              state.gyroOffset.smoothX += (state.gyroOffset.x - state.gyroOffset.smoothX) * 0.18;
+              state.gyroOffset.smoothY += (state.gyroOffset.y - state.gyroOffset.smoothY) * 0.18;
+              ox = state.gyroOffset.smoothX; oy = state.gyroOffset.smoothY;
+            }
+            const cropW = rawW * cropRatio, cropH = rawH * cropRatio;
+            const csx = Math.max(0, Math.min(srcW - cropW, sx + (rawW - cropW) / 2 + ox));
+            const csy = Math.max(0, Math.min(srcH - cropH, sy + (rawH - cropH) / 2 + oy));
+
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = curDigZoomV > 1 ? 'medium' : 'low';
+            ctx.save();
+            if (curFilterV) ctx.filter = curFilterV;
+            if (state.facingMode === 'user') { ctx.translate(targetW, 0); ctx.scale(-1, 1); }
+            ctx.drawImage(videoEl, csx, csy, cropW, cropH, 0, 0, targetW, targetH);
+            ctx.restore();
+            drawWatermarkCachedForVideo(ctx, targetW, targetH, cachedTel, new Date());
+          }
+          if (state.mode !== 'TIME LAPSE') {
+            if (typeof videoEl.requestVideoFrameCallback === 'function') {
+              state.recRafId = videoEl.requestVideoFrameCallback(drawFrame);
+            } else {
+              state.recRafId = requestAnimationFrame(drawFrame);
+            }
+          }
+        };
+
+        const streamFps = state.mode === 'TIME LAPSE' ? 10 : state.videoFps;
+        const canvasStream = recCanvas.captureStream(streamFps);
+        if (state.mode !== 'TIME LAPSE' && state.stream) state.stream.getAudioTracks().forEach((at) => canvasStream.addTrack(at));
+
+        // Prefer hardware-accelerated H.264 / VP8 over heavy software VP9 on Android
+        const mimeCandidates = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=h264,opus', 'video/webm', 'video/mp4'];
+        const chosenMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        const recorder = new MediaRecorder(canvasStream, chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: 6000000 } : undefined);
+        state.mediaRecorder = recorder;
+        if (typeof recorder.pause === 'function') { $('pauseVideoBtn').classList.remove('hidden'); $('pauseVideoBtn').classList.add('flex'); }
+
+        recorder.ondataavailable = (e) => { if (e.data?.size > 0) state.recordedChunks.push(e.data); };
+        recorder.onstop = async () => {
+          const blob = new Blob(state.recordedChunks, { type: chosenMime || 'video/webm' });
+          const ts = Date.now();
+          const vExt = blob.type.includes('mp4') ? 'mp4' : 'webm';
+          const item = { id: `video_${ts}`, type: 'video', mimeType: blob.type, blob, width: targetW, height: targetH, device: state.deviceName, createdAt: ts };
+          state.galleryItems.unshift(item);
+          await saveMediaToDB(item);
+          updateGalleryThumb();
+          saveBlobToDeviceGallery(blob, `GEMINI_GLASS_${ts}.${vExt}`);
+          showToast(state.autoSaveToDevice ? 'Video langsung tersimpan ke Galeri HP!' : 'Video mulus dengan watermark berhasil disimpan!');
+        };
+
+        recorder.start(250);
+        if (state.mode === 'TIME LAPSE') { drawFrame(); state.timelapseIntervalId = setInterval(drawFrame, 500); }
+        else if (typeof videoEl.requestVideoFrameCallback === 'function') state.recRafId = videoEl.requestVideoFrameCallback(drawFrame);
+        else state.recRafId = requestAnimationFrame(drawFrame);
+
+        state.recTimerInterval = setInterval(() => {
+          if (!state.isPaused) {
+            state.recElapsedMs += 1000;
+            const s = Math.floor(state.recElapsedMs / 1000);
+            $('recTimerText').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+          }
+        }, 1000);
+      }
+
+      function stopVideoRecording() {
+        state.isRecording = false; state.isPaused = false;
+        if (typeof videoEl.cancelVideoFrameCallback === 'function') {
+          try { videoEl.cancelVideoFrameCallback(state.recRafId); } catch (_) {}
+        }
+        cancelAnimationFrame(state.recRafId);
+        clearInterval(state.recTimerInterval);
+        clearInterval(state.timelapseIntervalId);
+        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop();
+        if (state.flashMode !== 'TORCH') syncRecordingFlash(false);
+        $('shutterInner').classList.remove('video-recording');
+        $('recIndicator').classList.add('hidden'); $('recIndicator').classList.remove('flex');
+        $('pauseVideoBtn').classList.add('hidden'); $('pauseVideoBtn').classList.remove('flex');
+        $('recTimerText').textContent = '00:00';
+      }
+
+      function updateGalleryThumb() {
+        const count = state.galleryItems.length;
+        const badge = $('galleryCountBadge'), img = $('galleryThumbImg'), icon = $('galleryPlaceholderIcon');
+        if (count > 0) {
+          badge.textContent = String(count); badge.classList.remove('hidden');
+          const first = state.galleryItems.find((i) => i.type === 'photo');
+          if (first) { img.src = first.enhancedDataUrl || first.dataUrl; img.classList.remove('hidden'); icon.classList.add('hidden'); }
+        } else {
+          badge.classList.add('hidden'); img.classList.add('hidden'); icon.classList.remove('hidden');
+        }
+      }
+
+      function renderGalleryGrid() {
+        const grid = $('galleryGrid'), empty = $('galleryEmptyState');
+        grid.innerHTML = '';
+        const filtered = state.galleryItems.filter((item) => {
+          if (state.galleryFilter === 'photo') return item.type === 'photo';
+          if (state.galleryFilter === 'live') return item.type === 'photo' && item.isLivePhoto;
+          if (state.galleryFilter === 'video') return item.type === 'video';
+          return true;
+        });
+        if (!filtered.length) { empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+
+        filtered.forEach((item) => {
+          const card = document.createElement('button');
+          card.className = 'relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-900 border border-white/15 group';
+          if (item.type === 'photo') {
+            card.innerHTML = `
+              <img src="${(item.isLivePhoto && item.liveVideoBlob) ? (item._liveGifUrl || (item._liveGifUrl = URL.createObjectURL(item.liveVideoBlob))) : (item.enhancedDataUrl || item.dataUrl)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              ${item.isLivePhoto ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/25 backdrop-blur-md border border-white/40 text-[9px] font-bold text-white flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE</span>' : ''}
+              ${item.enhancedDataUrl ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-blue-600/90 text-[9px] font-bold">GEMINI AI</span>' : ''}
+            `;
+          } else {
+            card.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950"><i data-lucide="video" class="w-8 h-8 text-blue-400 mb-1"></i><span class="text-[10px] font-mono-tech text-slate-300">${new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div>`;
+          }
+          card.addEventListener('click', () => openGalleryDetail(item.id));
+          grid.appendChild(card);
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function openGalleryDetail(id) {
+        const item = state.galleryItems.find((i) => i.id === id);
+        if (!item) return;
+        state.currentDetailId = id;
+        $('galleryGridView').classList.add('hidden');
+        $('galleryDetailView').classList.remove('hidden');
+        $('detailMetaLabel').textContent = `${item.device || 'Camera'} · ${formatDateTime(new Date(item.createdAt))}`;
+
+        const vPlayer = $('detailVideoPlayer'), imgStage = $('detailImageStage');
+        const aiBtn = $('enhanceAiBtn'), aiOpts = $('aiOptionsBar');
+        const liveVid = $('detailLiveVideo'), liveCanvas = $('detailLiveCanvas'), liveCtrls = $('liveDetailControls'), liveBadge = $('detailLiveBadge');
+
+        if (state.liveDetailTimer) { clearInterval(state.liveDetailTimer); state.liveDetailTimer = null; }
+        liveVid.pause(); liveVid.classList.add('hidden'); liveVid.style.opacity = '0'; liveVid.src = '';
+        liveCanvas.classList.add('hidden');
+        $('detailBeforeImg').classList.remove('hidden');
+        liveCtrls.classList.add('hidden'); liveBadge.classList.add('hidden');
+
+        if (item.type === 'video') {
+          imgStage.classList.add('hidden'); aiBtn.classList.add('hidden'); aiOpts.classList.add('hidden');
+          $('baRangeSlider').classList.add('hidden');
+          vPlayer.classList.remove('hidden');
+          vPlayer.src = URL.createObjectURL(item.blob);
+        } else {
+          vPlayer.classList.add('hidden'); vPlayer.src = '';
+          imgStage.classList.remove('hidden'); aiBtn.classList.remove('hidden'); aiOpts.classList.remove('hidden');
+          $('detailBeforeImg').src = item.dataUrl;
+          $('openInStudioBtn').classList.toggle('hidden', item.type !== 'photo');
+
+          if (item.isLivePhoto && (item.liveHdBlobs?.length || item.liveVideoBlob)) {
+            if (!item._liveGifUrl && item.liveVideoBlob) item._liveGifUrl = URL.createObjectURL(item.liveVideoBlob);
+            liveCtrls.classList.remove('hidden');
+            liveBadge.classList.remove('hidden');
+            item._livePlaying = true;
+            $('playLiveLabel').textContent = 'Jeda Live';
+
+            if (item.liveHdBlobs?.length) {
+              // Play True-Color 960p HD frames on canvas (16.7M colors, zero GIF banding!)
+              $('detailBeforeImg').classList.add('hidden');
+              liveCanvas.classList.remove('hidden');
+              liveCanvas.width = item.liveHdW || 720;
+              liveCanvas.height = item.liveHdH || 960;
+              const lCtx = liveCanvas.getContext('2d');
+              let fIdx = 0;
+              const drawHdFrame = async () => {
+                if (!item._livePlaying || state.currentDetailId !== item.id) return;
+                const blob = item.liveHdBlobs[fIdx % item.liveHdBlobs.length];
+                fIdx++;
+                try {
+                  const bmp = await createImageBitmap(blob);
+                  if (state.currentDetailId === item.id) lCtx.drawImage(bmp, 0, 0, liveCanvas.width, liveCanvas.height);
+                  bmp.close();
+                } catch (_) {}
+              };
+              drawHdFrame();
+              state.liveDetailTimer = setInterval(drawHdFrame, 75);
+            } else {
+              $('detailBeforeImg').src = item._liveGifUrl;
+            }
+          }
+
+          if (item.enhancedDataUrl) {
+            $('detailAfterImg').src = item.enhancedDataUrl;
+            $('detailAfterOverlay').classList.remove('hidden');
+            $('baDivider').classList.remove('hidden');
+            $('badgeBefore').classList.remove('hidden');
+            $('badgeAfter').classList.remove('hidden');
+            $('baRangeSlider').classList.remove('hidden');
+            updateBeforeAfterSplit(50);
+          } else {
+            $('detailAfterOverlay').classList.add('hidden');
+            $('baDivider').classList.add('hidden');
+            $('badgeBefore').classList.add('hidden');
+            $('badgeAfter').classList.add('hidden');
+            $('baRangeSlider').classList.add('hidden');
+          }
+        }
+      }
+
+      function updateBeforeAfterSplit(pct) {
+        $('baRangeSlider').value = pct;
+        $('detailAfterOverlay').style.clipPath = `inset(0 0 0 ${pct}%)`;
+        $('baDivider').style.left = `${pct}%`;
+      }
+
+      async function autoEnhancePhoto(item) {
+        if (!item || item.type !== 'photo') return;
+        try {
+          const resp = await fetch(state.backendUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              imageBase64: item.dataUrl, mimeType: item.mimeType || 'image/jpeg',
+              options: { clarity: true, upscale: true, denoise: true, faceDetail: true, lighting: true, color: true, sharpness: true }
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.enhancedImageBase64) return;
+          const enhMime = data.mimeType || 'image/png';
+          item.enhancedDataUrl = `data:${enhMime};base64,${data.enhancedImageBase64}`;
+          await saveMediaToDB(item);
+          updateGalleryThumb();
+          if (!item.isLivePhoto) {
+            const enhExt = enhMime.includes('png') ? 'png' : 'jpg';
+            try {
+              const enhBlob = await (await fetch(item.enhancedDataUrl)).blob();
+              saveBlobToDeviceGallery(enhBlob, `GEMINI_GLASS_AI_${item.createdAt}.${enhExt}`);
+            } catch (_) {}
+          }
+          if (state.currentDetailId === item.id && !$('galleryModal').classList.contains('hidden')) openGalleryDetail(item.id);
+          showToast('Foto Gemini AI tersimpan ke Galeri!');
+        } catch (_) {}
+      }
+
+      async function enhanceCurrentPhotoWithGemini() {
+        const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+        if (!item || item.type !== 'photo') return;
+        const btn = $('enhanceAiBtn'), prev = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> MEMPROSES GEMINI AI...';
+        if (window.lucide) window.lucide.createIcons();
+        const options = {};
+        document.querySelectorAll('.ai-opt').forEach((cb) => { options[cb.dataset.opt] = cb.checked; });
+        try {
+          const resp = await fetch(state.backendUrl, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageBase64: item.dataUrl, mimeType: item.mimeType || 'image/jpeg', options })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.enhancedImageBase64) throw new Error(data.error || 'Gagal memproses gambar.');
+          item.enhancedDataUrl = `data:${data.mimeType || 'image/png'};base64,${data.enhancedImageBase64}`;
+          await saveMediaToDB(item);
+          openGalleryDetail(item.id);
+          updateGalleryThumb();
+          showToast('Foto berhasil ditingkatkan oleh Gemini AI!');
+        } catch (err) {
+          showToast(`Gemini AI Enhancer membutuhkan server backend aktif (${err.message}).`, 4500);
+        } finally {
+          btn.disabled = false; btn.innerHTML = prev;
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+
+      async function checkBackendHealth() {
+        const statusEl = $('infoBackendStatus');
+        try {
+          const res = await fetch(state.backendUrl.replace(/\/api\/enhance\/?$/, '/api/health'));
+          const data = await res.json();
+          if (res.ok && data.configured) { statusEl.textContent = `Terhubung (${data.model || 'Gemini'})`; statusEl.className = 'font-semibold text-emerald-400'; }
+          else { statusEl.textContent = 'Backend aktif, API Key belum diset (.env)'; statusEl.className = 'font-semibold text-amber-300'; }
+        } catch (_) {
+          statusEl.textContent = 'Offline (Jalankan server.js)'; statusEl.className = 'font-semibold text-rose-400';
+        }
+      }
+
+      function bindEvents() {
+        $('openWatermarkBtn').addEventListener('click', () => { refreshWatermarkPreview(); $('watermarkModal').classList.remove('hidden'); });
+        $('openSettingsBtn').addEventListener('click', () => { checkBackendHealth(); $('settingsModal').classList.remove('hidden'); });
+        $('openGalleryBtn').addEventListener('click', () => { $('galleryGridView').classList.remove('hidden'); $('galleryDetailView').classList.add('hidden'); renderGalleryGrid(); $('galleryModal').classList.remove('hidden'); });
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => { btn.addEventListener('click', () => $(btn.dataset.closeModal).classList.add('hidden')); });
+
+        $('flashBtn').addEventListener('click', async () => {
+          const order = ['OFF', 'ON', 'AUTO', 'TORCH'];
+          state.flashMode = order[(order.indexOf(state.flashMode) + 1) % order.length];
+          $('flashLabel').textContent = state.flashMode;
+          $('flashBtn').classList.toggle('liquid-btn-active', state.flashMode !== 'OFF');
+          if (state.isRecording) {
+            await syncRecordingFlash(true);
+          } else {
+            if (state.capabilities.torch && state.facingMode === 'environment') {
+              await applyTrackConstraint('torch', state.flashMode === 'TORCH');
+            }
+            if (state.facingMode === 'user') {
+              $('screenFlashOverlay').style.opacity = state.flashMode === 'TORCH' ? '0.85' : '0';
+            }
+          }
+        });
+        $('timerBtn').addEventListener('click', () => {
+          const order = [0, 3, 5, 10];
+          state.timerSec = order[(order.indexOf(state.timerSec) + 1) % order.length];
+          $('timerLabel').textContent = state.timerSec ? `${state.timerSec}s` : 'OFF';
+          $('timerBtn').classList.toggle('liquid-btn-active', state.timerSec > 0);
+        });
+        $('ratioBtn').addEventListener('click', () => {
+          const order = ['4:3', '16:9', '1:1'];
+          state.aspectRatio = order[(order.indexOf(state.aspectRatio) + 1) % order.length];
+          $('ratioBtn').textContent = state.aspectRatio;
+          if (state.aspectRatio === '1:1') aspectFrame.className = 'relative aspect-square max-h-full max-w-full flex items-center justify-center overflow-hidden transition-all duration-300';
+          else if (state.aspectRatio === '16:9') aspectFrame.className = 'relative w-full h-full flex items-center justify-center overflow-hidden transition-all duration-300';
+          else aspectFrame.className = 'relative w-full max-w-4xl aspect-[3/4] sm:aspect-[4/3] max-h-full flex items-center justify-center overflow-hidden transition-all duration-300';
+        });
+        $('gridBtn').addEventListener('click', () => {
+          state.gridOn = !state.gridOn;
+          $('gridOverlay').classList.toggle('hidden', !state.gridOn);
+          $('gridBtn').classList.toggle('liquid-btn-active', state.gridOn);
+        });
+        $('autoAiBtn').addEventListener('click', () => {
+          state.autoEnhance = !state.autoEnhance;
+          $('autoAiLabel').textContent = state.autoEnhance ? 'AI: AUTO' : 'AI: MANUAL';
+          $('autoAiBtn').classList.toggle('liquid-btn-active', state.autoEnhance);
+        });
+        $('stabilizerBtn').addEventListener('click', () => {
+          const order = ['OFF', 'STANDARD', 'HIGH'];
+          state.stabilizerMode = order[(order.indexOf(state.stabilizerMode) + 1) % order.length];
+          $('stabilizerLabel').textContent = `STB: ${state.stabilizerMode}`;
+          $('stabilizerBtn').classList.toggle('liquid-btn-active', state.stabilizerMode !== 'OFF');
+        });
+        $('videoQualityBtn').addEventListener('click', () => {
+          const maxFps = state.capabilities.frameRate?.max || 30;
+          if (state.videoQuality === '1080p' && state.videoFps === 30 && maxFps >= 60) state.videoFps = 60;
+          else if (state.videoQuality === '1080p') { state.videoQuality = '2160p'; state.videoFps = 30; }
+          else if (state.videoQuality === '2160p') { state.videoQuality = '720p'; state.videoFps = 30; }
+          else { state.videoQuality = '1080p'; state.videoFps = 30; }
+          $('videoQualityBtn').textContent = `${state.videoQuality} · ${state.videoFps}`;
+          startCamera();
+        });
+
+        aspectFrame.addEventListener('click', async (e) => {
+          const rect = aspectFrame.getBoundingClientRect();
+          const nx = Math.min(0.95, Math.max(0.05, (e.clientX - rect.left) / rect.width));
+          const ny = Math.min(0.95, Math.max(0.05, (e.clientY - rect.top) / rect.height));
+          const reticle = $('focusReticle');
+          reticle.style.left = `${e.clientX - rect.left}px`; reticle.style.top = `${e.clientY - rect.top}px`;
+          reticle.classList.remove('hidden', 'focus-reticle'); void reticle.offsetWidth; reticle.classList.add('focus-reticle');
+
+          if (state.videoTrack && state.capabilities.focusMode?.includes('single-shot')) await applyTrackConstraint('focusMode', 'single-shot');
+        });
+
+        // Pro Circular Zoom Dial (1-finger smooth rotary gesture)
+        const dial = $('circularZoomDial');
+        let dialDragging = false, dialLastAngle = 0;
+        const getDialAngle = (cx, cy, px, py) => Math.atan2(py - cy, px - cx);
+        dial.addEventListener('pointerdown', (e) => {
+          dialDragging = true;
+          dial.setPointerCapture(e.pointerId);
+          const r = dial.getBoundingClientRect();
+          dialLastAngle = getDialAngle(r.left + r.width / 2, r.top + r.height / 2, e.clientX, e.clientY);
+          dial.style.transform = 'scale(1.06)';
+        });
+        dial.addEventListener('pointermove', (e) => {
+          if (!dialDragging) return;
+          const r = dial.getBoundingClientRect();
+          const cur = getDialAngle(r.left + r.width / 2, r.top + r.height / 2, e.clientX, e.clientY);
+          let delta = cur - dialLastAngle;
+          if (delta > Math.PI) delta -= Math.PI * 2;
+          if (delta < -Math.PI) delta += Math.PI * 2;
+          dialLastAngle = cur;
+          const nextZoom = state.zoom * Math.exp(delta * 0.65);
+          setZoom(nextZoom, true);
+        });
+        const endDialDrag = () => {
+          if (!dialDragging) return;
+          dialDragging = false;
+          dial.style.transform = 'scale(1)';
+          renderDynamicControls();
+        };
+        dial.addEventListener('pointerup', endDialDrag);
+        dial.addEventListener('pointercancel', endDialDrag);
+        $('resetZoomBtn').addEventListener('click', () => setZoom(1.0));
+
+        $('toggleDialBtn').addEventListener('click', () => {
+          $('circularZoomDrawer').classList.toggle('hidden');
+        });
+
+        $('quickGridMenuBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          $('quickMenuSheet').classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          const sheet = $('quickMenuSheet');
+          if (!sheet.classList.contains('hidden') && !sheet.contains(e.target) && e.target !== $('quickGridMenuBtn') && !$('quickGridMenuBtn').contains(e.target)) {
+            sheet.classList.add('hidden');
+          }
+        });
+        document.querySelectorAll('.qm-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.qm;
+            $('quickMenuSheet').classList.add('hidden');
+            if (act === 'flash') $('flashBtn').click();
+            else if (act === 'live') $('livePhotoBtn').click();
+            else if (act === 'ratio') { $('ratioBtn').click(); $('qmRatioLabel').textContent = `RASIO ${state.aspectRatio}`; }
+            else if (act === 'ai') $('autoAiBtn').click();
+            else if (act === 'pro') $('proDrawer').classList.toggle('hidden');
+            else if (act === 'grid') $('gridBtn').click();
+            else if (act === 'timer') { $('timerBtn').click(); $('qmTimerLabel').textContent = state.timerSec ? `TIMER ${state.timerSec}s` : 'TIMER'; }
+            else if (act === 'filter') $('toggleFilterBtn').click();
+            else if (act === 'dial') $('circularZoomDrawer').classList.toggle('hidden');
+            else if (act === 'studio') openAiStudio();
+            else if (act === 'settings') $('openSettingsBtn').click();
+            else if (act === 'watermark') $('openWatermarkBtn').click();
+            else if (act === 'about') {
+              $('aboutDeviceSummary').textContent = `${state.deviceName} · ${typeof window.ImageCapture === 'function' ? 'ImageCapture' : 'VideoStream'}`;
+              $('aboutModal').classList.remove('hidden');
+            }
+          });
+        });
+        $('aboutHardwareBtn').addEventListener('click', () => {
+          $('aboutModal').classList.add('hidden');
+          $('openSettingsBtn').click();
+        });
+        $('topLeftReadout').addEventListener('click', () => $('proDrawer').classList.toggle('hidden'));
+
+        // === GEMINI AI STUDIO ENGINE ===
+        const studio = {
+          tab: 'remover',
+          sourceUrl: null,
+          history: [],
+          histIdx: -1,
+          maskHistory: [],
+          maskIdx: -1,
+          brushSize: 28,
+          bgPreset: 'Studio Profesional',
+          customBgUrl: null,
+          rlPreset: 'Soft Studio'
+        };
+
+        const getApiBase = () => {
+          const url = state.backendUrl || '/api/enhance';
+          return url.replace(/\/api\/enhance\/?$/, '');
+        };
+
+        const syncStudioHistoryUi = () => {
+          $('studioUndoBtn').disabled = studio.histIdx <= 0;
+          $('studioRedoBtn').disabled = studio.histIdx >= studio.history.length - 1;
+          const hasAfter = studio.histIdx > 0;
+          $('studioAfterOverlay').classList.toggle('hidden', !hasAfter);
+          $('studioBaDivider').classList.toggle('hidden', !hasAfter);
+          $('studioBadgeBefore').classList.toggle('hidden', !hasAfter);
+          $('studioBadgeAfter').classList.toggle('hidden', !hasAfter);
+          $('studioBaSlider').classList.toggle('hidden', !hasAfter);
+          if (hasAfter) {
+            $('studioAfterImg').src = studio.history[studio.histIdx];
+            const pct = $('studioBaSlider').value;
+            $('studioAfterOverlay').style.clipPath = `inset(0 0 0 ${pct}%)`;
+            $('studioBaDivider').style.left = `${pct}%`;
+          }
+        };
+
+        const loadStudioImage = (dataUrl) => {
+          studio.sourceUrl = dataUrl;
+          studio.history = [dataUrl];
+          studio.histIdx = 0;
+          studio.maskHistory = [];
+          studio.maskIdx = -1;
+          $('studioEmptyState').classList.add('hidden');
+          $('studioCanvasWrap').classList.remove('hidden');
+          $('studioErrorBanner').classList.add('hidden');
+          const img = $('studioBeforeImg');
+          img.onload = () => {
+            const mc = $('studioMaskCanvas');
+            mc.width = img.naturalWidth || 800;
+            mc.height = img.naturalHeight || 800;
+            mc.getContext('2d').clearRect(0, 0, mc.width, mc.height);
+            studio.maskHistory = [mc.toDataURL('image/png')];
+            studio.maskIdx = 0;
+          };
+          img.src = dataUrl;
+          syncStudioHistoryUi();
+        };
+
+        window.openAiStudio = (initialDataUrl = null) => {
+          $('aiStudioModal').classList.remove('hidden');
+          if (initialDataUrl) loadStudioImage(initialDataUrl);
+          if (window.lucide) window.lucide.createIcons();
+        };
+
+        $('openStudioTopBtn').addEventListener('click', () => openAiStudio());
+        $('openInStudioBtn').addEventListener('click', () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (item && item.type === 'photo') {
+            $('galleryModal').classList.add('hidden');
+            openAiStudio(item.enhancedDataUrl || item.dataUrl);
+          }
+        });
+
+        document.querySelectorAll('.studio-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            studio.tab = tab.dataset.studioTab;
+            document.querySelectorAll('.studio-tab').forEach((t) => {
+              const active = t === tab;
+              t.classList.toggle('bg-amber-400/20', active);
+              t.classList.toggle('border-amber-400/50', active);
+              t.classList.toggle('text-amber-300', active);
+              t.classList.toggle('text-slate-300', !active);
+            });
+            $('studioPanelRemover').classList.toggle('hidden', studio.tab !== 'remover');
+            $('studioPanelBackground').classList.toggle('hidden', studio.tab !== 'background');
+            $('studioPanelRelight').classList.toggle('hidden', studio.tab !== 'relight');
+            $('studioMaskCanvas').classList.toggle('hidden', studio.tab !== 'remover');
+          });
+        });
+
+        const handleStudioUpload = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = () => loadStudioImage(r.result);
+          r.readAsDataURL(file);
+        };
+        $('studioUploadInput').addEventListener('change', handleStudioUpload);
+        $('studioUploadEmptyInput').addEventListener('change', handleStudioUpload);
+
+        const openStudioPicker = () => {
+          const grid = $('studioPickerGrid');
+          grid.innerHTML = '';
+          const photos = state.galleryItems.filter((i) => i.type === 'photo');
+          if (!photos.length) { showToast('Belum ada foto di Galeri.'); return; }
+          photos.forEach((p) => {
+            const b = document.createElement('button');
+            b.className = 'aspect-square rounded-xl overflow-hidden border border-white/15';
+            b.innerHTML = `<img src="${p.enhancedDataUrl || p.dataUrl}" class="w-full h-full object-cover" />`;
+            b.addEventListener('click', () => {
+              $('studioGalleryPicker').classList.add('hidden');
+              loadStudioImage(p.enhancedDataUrl || p.dataUrl);
+            });
+            grid.appendChild(b);
+          });
+          $('studioGalleryPicker').classList.remove('hidden');
+        };
+        $('studioPickGalleryBtn').addEventListener('click', openStudioPicker);
+        $('studioPickGalleryEmptyBtn').addEventListener('click', openStudioPicker);
+        $('closeStudioPickerBtn').addEventListener('click', () => $('studioGalleryPicker').classList.add('hidden'));
+
+        // Mask Brush Drawing
+        const mc = $('studioMaskCanvas');
+        let brushing = false;
+        const paintBrush = (clientX, clientY) => {
+          const rect = mc.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * mc.width;
+          const y = ((clientY - rect.top) / rect.height) * mc.height;
+          const ctx = mc.getContext('2d');
+          const scale = mc.width / Math.max(1, rect.width);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.65)';
+          ctx.beginPath();
+          ctx.arc(x, y, (studio.brushSize * scale) / 2, 0, Math.PI * 2);
+          ctx.fill();
+        };
+        mc.addEventListener('pointerdown', (e) => {
+          brushing = true; mc.setPointerCapture(e.pointerId); paintBrush(e.clientX, e.clientY);
+        });
+        mc.addEventListener('pointermove', (e) => { if (brushing) paintBrush(e.clientX, e.clientY); });
+        const endBrush = () => {
+          if (!brushing) return;
+          brushing = false;
+          studio.maskHistory = studio.maskHistory.slice(0, studio.maskIdx + 1);
+          studio.maskHistory.push(mc.toDataURL('image/png'));
+          studio.maskIdx = studio.maskHistory.length - 1;
+        };
+        mc.addEventListener('pointerup', endBrush);
+        mc.addEventListener('pointercancel', endBrush);
+
+        $('studioBrushSize').addEventListener('input', (e) => {
+          studio.brushSize = Number(e.target.value);
+          $('studioBrushSizeVal').textContent = `${studio.brushSize}px`;
+        });
+        const restoreMask = (dataUrl) => {
+          const img = new Image();
+          img.onload = () => { const ctx = mc.getContext('2d'); ctx.clearRect(0, 0, mc.width, mc.height); ctx.drawImage(img, 0, 0); };
+          img.src = dataUrl;
+        };
+        $('studioMaskUndoBtn').addEventListener('click', () => {
+          if (studio.maskIdx > 0) { studio.maskIdx--; restoreMask(studio.maskHistory[studio.maskIdx]); }
+        });
+        $('studioMaskRedoBtn').addEventListener('click', () => {
+          if (studio.maskIdx < studio.maskHistory.length - 1) { studio.maskIdx++; restoreMask(studio.maskHistory[studio.maskIdx]); }
+        });
+        $('studioMaskResetBtn').addEventListener('click', () => {
+          mc.getContext('2d').clearRect(0, 0, mc.width, mc.height);
+          studio.maskHistory = [mc.toDataURL('image/png')];
+          studio.maskIdx = 0;
+        });
+
+        // Background Changer Presets & Custom Upload
+        document.querySelectorAll('.bg-preset').forEach((b) => {
+          b.addEventListener('click', () => {
+            studio.bgPreset = b.dataset.bg;
+            studio.customBgUrl = null;
+            $('studioCustomBgLabel').textContent = 'Unggah Background Sendiri';
+            document.querySelectorAll('.bg-preset').forEach((x) => {
+              x.classList.toggle('text-amber-300', x === b);
+              x.classList.toggle('border-amber-400/50', x === b);
+              x.classList.toggle('text-slate-200', x !== b);
+            });
+            $('studioPlainColorWrap').classList.toggle('hidden', studio.bgPreset !== 'Background Polos');
+          });
+        });
+        $('studioCustomBgInput').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { studio.customBgUrl = r.result; $('studioCustomBgLabel').textContent = `Custom: ${f.name.slice(0, 18)}`; };
+          r.readAsDataURL(f);
+        });
+        $('studioBgBlur').addEventListener('input', (e) => { $('studioBgBlurVal').textContent = `${e.target.value}%`; });
+
+        // Relighting Presets & Sliders
+        document.querySelectorAll('.rl-preset').forEach((b) => {
+          b.addEventListener('click', () => {
+            studio.rlPreset = b.dataset.rl;
+            document.querySelectorAll('.rl-preset').forEach((x) => {
+              x.classList.toggle('text-amber-300', x === b);
+              x.classList.toggle('border-amber-400/50', x === b);
+              x.classList.toggle('text-slate-200', x !== b);
+            });
+          });
+        });
+        $('rlIntensity').addEventListener('input', (e) => { $('valRlInt').textContent = `${e.target.value}%`; });
+        $('rlShadow').addEventListener('input', (e) => { $('valRlShad').textContent = `${e.target.value}%`; });
+        $('rlHighlight').addEventListener('input', (e) => { $('valRlHigh').textContent = `${e.target.value}%`; });
+
+        // Apply Gemini AI Studio Processing
+        $('studioApplyBtn').addEventListener('click', async () => {
+          if (!studio.history.length) { showToast('Unggah atau pilih foto terlebih dahulu.'); return; }
+          const currentImg = studio.history[studio.histIdx];
+          const errEl = $('studioErrorBanner');
+          errEl.classList.add('hidden');
+          $('studioProcessingBanner').classList.remove('hidden');
+
+          const base = getApiBase();
+          let endpoint = `${base}/api/studio/object-remove`;
+          let payload = { imageBase64: currentImg, mimeType: 'image/jpeg' };
+
+          if (studio.tab === 'remover') {
+            $('studioProcessingText').textContent = 'Menghapus objek & mengisi latar dengan Gemini AI...';
+            payload.maskBase64 = mc.toDataURL('image/png');
+          } else if (studio.tab === 'background') {
+            $('studioProcessingText').textContent = 'Memisahkan subjek & mengganti latar dengan Gemini AI...';
+            endpoint = `${base}/api/studio/background-change`;
+            payload.preset = studio.bgPreset;
+            payload.plainColor = $('studioPlainColor').value;
+            payload.blurLevel = Number($('studioBgBlur').value);
+            if (studio.customBgUrl) payload.customBgBase64 = studio.customBgUrl;
+          } else {
+            $('studioProcessingText').textContent = 'Mengatur ulang pencahayaan alami dengan Gemini AI...';
+            endpoint = `${base}/api/studio/relight`;
+            payload.preset = studio.rlPreset;
+            payload.direction = $('studioLightDir').value;
+            payload.intensity = Number($('rlIntensity').value);
+            payload.shadowLift = Number($('rlShadow').value);
+            payload.highlightCtrl = Number($('rlHighlight').value);
+          }
+
+          try {
+            const resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok || !data.editedImageBase64) {
+              throw new Error(data.error || `Layanan Gemini AI belum tersedia (HTTP ${resp.status}). Pastikan server backend berjalan & GEMINI_API_KEY aktif.`);
+            }
+            const outUrl = `data:${data.mimeType || 'image/png'};base64,${data.editedImageBase64}`;
+            studio.history = studio.history.slice(0, studio.histIdx + 1);
+            studio.history.push(outUrl);
+            studio.histIdx = studio.history.length - 1;
+            syncStudioHistoryUi();
+            showToast('Berhasil diproses oleh Gemini AI Studio!');
+          } catch (err) {
+            errEl.textContent = err.message || 'Gagal terhubung ke backend Gemini AI.';
+            errEl.classList.remove('hidden');
+          } finally {
+            $('studioProcessingBanner').classList.add('hidden');
+          }
+        });
+
+        $('studioBaSlider').addEventListener('input', (e) => {
+          $('studioAfterOverlay').style.clipPath = `inset(0 0 0 ${e.target.value}%)`;
+          $('studioBaDivider').style.left = `${e.target.value}%`;
+        });
+        $('studioUndoBtn').addEventListener('click', () => { if (studio.histIdx > 0) { studio.histIdx--; syncStudioHistoryUi(); } });
+        $('studioRedoBtn').addEventListener('click', () => { if (studio.histIdx < studio.history.length - 1) { studio.histIdx++; syncStudioHistoryUi(); } });
+
+        $('studioDownloadBtn').addEventListener('click', () => {
+          if (!studio.history.length) return;
+          const a = document.createElement('a');
+          a.href = studio.history[studio.histIdx];
+          a.download = `GEMINI_STUDIO_${Date.now()}.png`;
+          a.click();
+        });
+
+        $('studioSaveGalleryBtn').addEventListener('click', async () => {
+          if (!studio.history.length) return;
+          const url = studio.history[studio.histIdx];
+          const item = {
+            id: `studio_${Date.now()}`,
+            type: 'photo',
+            mimeType: 'image/png',
+            dataUrl: studio.history[0],
+            enhancedDataUrl: studio.histIdx > 0 ? url : null,
+            width: $('studioBeforeImg').naturalWidth || 1080,
+            height: $('studioBeforeImg').naturalHeight || 1080,
+            device: state.deviceName,
+            createdAt: Date.now()
+          };
+          state.galleryItems.unshift(item);
+          await saveMediaToDB(item);
+          updateGalleryThumb();
+          showToast('Hasil Gemini AI Studio disimpan ke Galeri!');
+        });
+
+        const strip = $('filterStrip');
+        FILTERS.forEach((f) => {
+          const btn = document.createElement('button');
+          btn.className = `px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${f.id === state.activeFilter ? 'bg-blue-500 text-white' : 'bg-white/10 text-slate-200'}`;
+          btn.textContent = f.label;
+          btn.addEventListener('click', () => {
+            state.activeFilter = f.id;
+            strip.querySelectorAll('button').forEach((b, i) => { b.className = `px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${FILTERS[i].id === state.activeFilter ? 'bg-blue-500 text-white' : 'bg-white/10 text-slate-200'}`; });
+            applyPreviewVisualFilters();
+          });
+          strip.appendChild(btn);
+        });
+        $('toggleFilterBtn').addEventListener('click', () => { $('filterStrip').classList.toggle('hidden'); $('toggleFilterBtn').classList.toggle('liquid-btn-active'); });
+        $('resetProBtn').addEventListener('click', () => { state.grading = { brightness: 100, contrast: 100, saturation: 100 }; applyPreviewVisualFilters(); renderDynamicControls(); });
+
+        $('shutterBtn').addEventListener('click', triggerShutter);
+        $('pauseVideoBtn').addEventListener('click', () => {
+          if (!state.mediaRecorder) return;
+          if (state.isPaused) { state.mediaRecorder.resume(); state.isPaused = false; }
+          else { state.mediaRecorder.pause(); state.isPaused = true; }
+        });
+        $('switchCameraBtn').addEventListener('click', () => { state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment'; startCamera(); });
+        $('retryCameraBtn').addEventListener('click', startCamera);
+
+        $('wmDeviceNameInput').addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          state.customDeviceName = val;
+          state.deviceName = val || state.detectedDeviceName || 'DEVICE';
+          $('wmModalDevice').textContent = state.deviceName;
+          $('infoDetectedDevice').textContent = state.deviceName;
+        });
+        $('wmDeviceAutoBtn').addEventListener('click', () => {
+          state.customDeviceName = ''; state.deviceName = state.detectedDeviceName || 'DEVICE';
+          $('wmDeviceNameInput').value = state.deviceName; $('wmModalDevice').textContent = state.deviceName;
+        });
+        ['wmEnabledInput', 'wmAppNameInput', 'wmPositionInput', 'wmSizeInput', 'wmOpacityInput', 'wmDateFormatInput', 'wmMissingModeInput', 'wmShowMetaInput', 'wmShowTimeInput'].forEach((id) => {
+          $(id).addEventListener('input', () => {
+            state.watermark.enabled = $('wmEnabledInput').checked;
+            state.watermark.appName = $('wmAppNameInput').value;
+            state.watermark.position = $('wmPositionInput').value;
+            state.watermark.size = $('wmSizeInput').value;
+            state.watermark.opacity = Number($('wmOpacityInput').value);
+            $('wmOpacityVal').textContent = `${state.watermark.opacity}%`;
+            state.watermark.dateFormat = $('wmDateFormatInput').value;
+            state.watermark.missingMode = $('wmMissingModeInput').value;
+            state.watermark.showMeta = $('wmShowMetaInput').checked;
+            state.watermark.showTime = $('wmShowTimeInput').checked;
+            refreshWatermarkPreview();
+          });
+        });
+
+        $('photoFormatInput').addEventListener('change', (e) => { state.photoFormat = e.target.value; });
+        const autoSaveEl = $('autoSaveDeviceToggle');
+        if (autoSaveEl) {
+          autoSaveEl.checked = state.autoSaveToDevice;
+          autoSaveEl.addEventListener('change', (e) => {
+            state.autoSaveToDevice = e.target.checked;
+            localStorage.setItem('geminiGlass_autoSaveDevice', String(state.autoSaveToDevice));
+            showToast(state.autoSaveToDevice ? 'Foto & video otomatis masuk Galeri HP' : 'Simpan otomatis ke Galeri HP dimatikan');
+          });
+        }
+        $('backendUrlInput').addEventListener('input', (e) => { state.backendUrl = e.target.value.trim() || '/api/enhance'; });
+        $('testBackendBtn').addEventListener('click', checkBackendHealth);
+
+        document.querySelectorAll('.gal-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            state.galleryFilter = tab.dataset.filter;
+            document.querySelectorAll('.gal-tab').forEach((t) => { t.classList.toggle('liquid-btn-active', t === tab); t.classList.toggle('text-slate-300', t !== tab); });
+            renderGalleryGrid();
+          });
+        });
+        $('backToGridBtn').addEventListener('click', () => { if (state.liveDetailTimer) { clearInterval(state.liveDetailTimer); state.liveDetailTimer = null; } $('detailVideoPlayer').pause(); $('detailLiveVideo').pause(); $('galleryDetailView').classList.add('hidden'); $('galleryGridView').classList.remove('hidden'); renderGalleryGrid(); });
+
+        $('livePhotoBtn').addEventListener('click', () => {
+          state.livePhotoEnabled = !state.livePhotoEnabled;
+          localStorage.setItem('geminiGlass_livePhoto', String(state.livePhotoEnabled));
+          syncLiveUi();
+          if (state.livePhotoEnabled) startLiveBufferLoop(); else stopLiveBufferLoop();
+          showToast(state.livePhotoEnabled ? 'Live Photo (Foto Bergerak) AKTIF' : 'Live Photo NONAKTIF');
+        });
+
+        $('playLiveBtn').addEventListener('click', () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (!item) return;
+          item._livePlaying = !item._livePlaying;
+          $('playLiveLabel').textContent = item._livePlaying ? 'Jeda Live' : 'Putar Live';
+          if (item.liveHdBlobs?.length) {
+            if (!item._livePlaying) {
+              $('detailLiveCanvas').classList.add('hidden');
+              $('detailBeforeImg').classList.remove('hidden');
+              $('detailBeforeImg').src = item.dataUrl;
+            } else {
+              openGalleryDetail(item.id);
+            }
+          } else if (item._liveGifUrl) {
+            $('detailBeforeImg').src = item._livePlaying ? item._liveGifUrl : item.dataUrl;
+          }
+        });
+
+        $('setLiveKeyFrameBtn').addEventListener('click', async () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (!item) return;
+          const lc = $('detailLiveCanvas');
+          if (!lc.classList.contains('hidden') && lc.width) {
+            item.dataUrl = lc.toDataURL(item.mimeType || 'image/jpeg', 0.98);
+          } else {
+            const img = $('detailBeforeImg');
+            if (!img.naturalWidth) return;
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth; c.height = img.naturalHeight;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            item.dataUrl = c.toDataURL(item.mimeType || 'image/jpeg', 0.98);
+          }
+          await saveMediaToDB(item);
+          updateGalleryThumb();
+          showToast('Frame HD saat ini dijadikan Foto Utama!');
+        });
+
+        $('downloadLiveVideoBtn').addEventListener('click', () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (!item || !item.liveVideoBlob) return;
+          const a = document.createElement('a');
+          a.href = item._liveGifUrl || URL.createObjectURL(item.liveVideoBlob);
+          a.download = `GEMINI_GLASS_LIVE_${item.createdAt}.gif`;
+          a.click();
+        });
+
+        $('exportLiveMp4Btn').addEventListener('click', async () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (!item || !item.liveHdBlobs?.length) { showToast('Frame HD tidak tersedia.'); return; }
+          showToast('Mengekspor Video Live HD...');
+          const c = document.createElement('canvas');
+          c.width = item.liveHdW || 720; c.height = item.liveHdH || 960;
+          const ctx = c.getContext('2d', { alpha: false });
+          const stream = c.captureStream(16);
+          const mimes = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+          const mime = mimes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+          const chunks = [];
+          const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 4500000 } : undefined);
+          rec.ondataavailable = (e) => { if (e.data?.size > 0) chunks.push(e.data); };
+          const done = new Promise((res) => { rec.onstop = () => res(new Blob(chunks, { type: mime || 'video/webm' })); });
+          rec.start(150);
+          for (const b of item.liveHdBlobs) {
+            const bmp = await createImageBitmap(b);
+            ctx.drawImage(bmp, 0, 0, c.width, c.height);
+            bmp.close();
+            await new Promise((r) => setTimeout(r, 66));
+          }
+          await new Promise((r) => setTimeout(r, 120));
+          if (rec.state !== 'inactive') rec.stop();
+          const vBlob = await done;
+          const vExt = vBlob.type.includes('mp4') ? 'mp4' : 'webm';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(vBlob);
+          a.download = `GEMINI_GLASS_LIVE_${item.createdAt}.${vExt}`;
+          a.click();
+          showToast('Video Live HD berhasil diunduh!');
+        });
+        $('baRangeSlider').addEventListener('input', (e) => updateBeforeAfterSplit(e.target.value));
+        $('enhanceAiBtn').addEventListener('click', enhanceCurrentPhotoWithGemini);
+
+        $('deleteItemBtn').addEventListener('click', async () => {
+          const id = state.currentDetailId;
+          state.galleryItems = state.galleryItems.filter((i) => i.id !== id);
+          await deleteMediaFromDB(id); updateGalleryThumb();
+          $('galleryDetailView').classList.add('hidden'); $('galleryGridView').classList.remove('hidden'); renderGalleryGrid();
+          showToast('File dihapus dari galeri');
+        });
+        $('downloadItemBtn').addEventListener('click', () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (!item) return;
+          const a = document.createElement('a');
+          if (item.type === 'photo') { a.href = item.enhancedDataUrl || item.dataUrl; a.download = `GEMINI_GLASS_${item.createdAt}.${item.mimeType === 'image/png' ? 'png' : 'jpg'}`; }
+          else { const vExt = item.mimeType?.includes('mp4') ? 'mp4' : 'webm'; a.href = URL.createObjectURL(item.blob); a.download = `GEMINI_GLASS_${item.createdAt}.${vExt}`; }
+          a.click();
+        });
+        $('shareItemBtn').addEventListener('click', async () => {
+          const item = state.galleryItems.find((i) => i.id === state.currentDetailId);
+          if (!item || !navigator.share) { showToast('Web Share API tidak didukung di browser ini.'); return; }
+          try {
+            let file;
+            if (item.type === 'photo') { const b = await (await fetch(item.enhancedDataUrl || item.dataUrl)).blob(); file = new File([b], `GEMINI_GLASS_${item.createdAt}.jpg`, { type: b.type }); }
+            else file = new File([item.blob], `GEMINI_GLASS_${item.createdAt}.webm`, { type: item.blob.type });
+            await navigator.share({ files: [file], title: 'GEMINI GLASS CAMERA' });
+          } catch (_) {}
+        });
+
+        const handleImport = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const img = new Image();
+            img.onload = async () => {
+              const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0);
+              drawWatermarkOnCanvas(ctx, img.width, img.height, { shutter: null, iso: null, af: null }, new Date());
+              const item = {
+                id: `photo_${Date.now()}`, type: 'photo', isLive: false, mimeType: 'image/jpeg',
+                dataUrl: c.toDataURL('image/jpeg', 0.96), enhancedDataUrl: null,
+                width: img.width, height: img.height, device: state.deviceName, createdAt: Date.now()
+              };
+              state.galleryItems.unshift(item); await saveMediaToDB(item); updateGalleryThumb();
+              $('galleryModal').classList.remove('hidden'); openGalleryDetail(item.id);
+              showToast('Foto diimpor & diberi Liquid Glass Watermark!');
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        };
+        $('importPhotoInput').addEventListener('change', handleImport);
+        $('galleryImportInput').addEventListener('change', handleImport);
+      }
+
+      async function boot() {
+        if (window.lucide) window.lucide.createIcons();
+        bindEvents();
+        initMotionSensors();
+        await detectDeviceName();
+        await loadMediaFromDB();
+        renderDynamicControls();
+        refreshWatermarkPreview();
+        setInterval(refreshWatermarkPreview, 15000);
+        setTimeout(async () => {
+          $('splashScreen').style.opacity = '0';
+          setTimeout(() => $('splashScreen').classList.add('hidden'), 500);
+          await startCamera();
+        }, 850);
+      }
+      window.addEventListener('load', boot);
+    })();
+  </script>
+</body>
+</html>
